@@ -21,13 +21,13 @@ You end up babysitting the harness, or settling for an agent that just follows o
 *Henshin* (変身) means transformation. Install it once and it keeps evolving while you work:
 - **It challenges your assumptions.** When there's a better way or a hidden risk, the agent says so before building and backs it with evidence from your repo and from research. It holds its view under pressure, changes it for a better argument, and leaves the decision to you. You get a teammate, not an order-taker.
 - **It learns from your work as it happens.** When a hook catches the agent (red tests, a risky command), the agent reflects for a moment and turns the lesson into a project rule. No commands, no retro meetings.
-- **It keeps up with the tools.** Each repo refreshes itself when a new henshin version is installed. Live checks against the latest agents are rolling out, so support is verified, not guessed.
+- **It keeps every repo current.** When a new henshin version is installed, each repo refreshes its harness files at its next session, and your own files are never touched.
 
 <p align="center"><img src="docs/demos/learns.svg" alt="Animated demo: the tests gate catches a bad fix, the agent fixes it, then henshin asks for a reflection and the agent adds a project rule, with no command from the user" width="100%"></p>
 
 ## Start in two minutes
 
-You need [Claude Code](https://claude.com/claude-code). No API keys, no accounts.
+henshin is a [Claude Code](https://claude.com/claude-code) plugin. No API keys, no accounts.
 
 ```bash
 claude plugin marketplace add lucianoayres/henshin-harness
@@ -56,7 +56,6 @@ All of this happens in your normal workflow. You never run a command for it.
 | The tests gate catches a red "done", or the guard blocks a risky command | Asks the agent to reflect once, when that task ends. The lesson goes to `.henshin/LEARNINGS.md`, and to `.henshin/PROJECT.md` as a rule if it would prevent a repeat. You get one line, and `git revert` undoes it. |
 | A new henshin version is installed | Refreshes each repo's harness files at its next session. Your files are never touched. |
 | A new project grows real tests | Offers, once, a one-minute recalibration: hotspots, reviewers, the tests gate. |
-| An agent CLI or model changes | *Rolling out:* live checks against the latest Claude Code and Codex, and pruning of rules that no longer make a measurable difference. See the [roadmap](docs/roadmap.md). |
 
 Changes that would weaken a safety hook or take a decision away from you always wait for your yes.
 
@@ -72,12 +71,6 @@ Some rules shouldn't depend on the model remembering them, so they're hooks: no 
 
 <sub>Demos are condensed sessions. The hook messages in them are captured from the real hooks each time the demos are built.</sub>
 
-## Works with
-
-- **Claude Code:** everything above.
-- **Codex CLI:** the guidance works today, since Codex reads `AGENTS.md`. Setup and hooks are coming through a Codex adapter.
-- Other agents join once they pass the same live tests.
-
 ## FAQ
 
 **Does it cost much?** About 90 tokens per session before setup, and roughly 1.5k after it (the core guidance plus your project file).
@@ -91,7 +84,6 @@ Some rules shouldn't depend on the model remembering them, so they're hooks: no 
 ## Learn more
 
 - [How it works](docs/how-it-works.md): the layers, what setup adds, the hooks, the event loop
-- [Roadmap](docs/roadmap.md): multi-agent support and freshness, with checkpoints
 - [AGENTS.md](AGENTS.md): the principles and the research behind them
 - [LEARNINGS.md](LEARNINGS.md): what we learned building henshin, including what didn't work
 - [Contributing](CONTRIBUTING.md)
