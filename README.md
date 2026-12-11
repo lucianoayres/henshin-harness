@@ -24,7 +24,7 @@ A list of rules is frozen on the day it's written. henshin is built to change, s
 
 ## Start in two minutes
 
-henshin is a [Claude Code](https://claude.com/claude-code) plugin. No API keys, no accounts.
+henshin is a [Claude Code](https://claude.com/claude-code) plugin.
 
 ```bash
 claude plugin marketplace add lucianoayres/henshin-harness
