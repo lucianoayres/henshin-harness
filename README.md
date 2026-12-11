@@ -20,6 +20,13 @@ They questioned your shortcuts, fixed problems for good, and got sharper every m
 
 A list of rules is frozen on the day it's written. henshin is built to change, so you can focus on what matters.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
+    <img src="docs/assets/how-it-works-light.svg" alt="How henshin works: you ask, it challenges, it builds test-first with hooks on guard, it learns, and each loop starts smarter. What you gain: better solutions, code that works, fewer repeat mistakes, no babysitting." width="100%">
+  </picture>
+</p>
+
 <p align="center"><img src="docs/demos/learns.svg" alt="Animated demo: the tests gate catches a bad fix, the agent fixes it, then henshin asks for a reflection and the agent adds a project rule, with no command from the user" width="100%"></p>
 
 ## Start in two minutes

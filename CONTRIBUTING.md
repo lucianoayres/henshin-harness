@@ -16,14 +16,14 @@ Try your changes on the sandbox without installing:
 examples/make-sandbox.sh && cd ~/henshin-sandbox/harbor-bookings && claude --plugin-dir ~/henshin-harness
 ```
 
-After changing a hook or a demo script, rebuild the demos (a test fails if they're stale). After changing the logo script, rebuild the logo (it needs the Lato and Noto Sans CJK fonts).
+After changing a hook or a demo script, rebuild the demos (a test fails if they're stale). After changing the logo or diagram scripts, rebuild them (it needs the Lato and Noto Sans CJK fonts).
 
 ```bash
 python3 docs/demos/build.py
 ```
 
 ```bash
-python3 docs/assets/build_logo.py
+python3 docs/assets/build_logo.py && python3 docs/assets/build_diagram.py
 ```
 
 ## Repository map
