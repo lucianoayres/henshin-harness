@@ -1,6 +1,6 @@
-# How ebe works
+# How henshin works
 
-ebe has three layers, and each one does only what it is reliable at.
+henshin has three layers, and each one does only what it is reliable at.
 
 ```mermaid
 flowchart TB
@@ -8,7 +8,7 @@ flowchart TB
     CORE["CORE.md<br/>8 principles + evidence<br/>operating loop"]
     COLLAB["COLLABORATION.md<br/>decision rights, pushback"]
     IMP["IMPROVEMENT.md<br/>retros, self-evolution"]
-    PROJ[".ebe/PROJECT.md<br/>your repo, your role, your rules"]
+    PROJ[".henshin/PROJECT.md<br/>your repo, your role, your rules"]
   end
   subgraph L["Lenses: fresh-context review"]
     SEC["security-reviewer"]
@@ -37,7 +37,7 @@ flowchart TB
 - **`CORE.md`** (this repo's `AGENTS.md`). Eight principles, each with the research behind it: TDD, small batches, modularity follows communication, hotspots first, deep modules, test quality over coverage, reviewable changes, simplicity and reversibility. Then an operating loop: understand → plan → build → verify → improve → reflect.
 - **`COLLABORATION.md`.** Who decides what. *What* and *why* belong to the human, *how* is shared, and facts are settled by evidence. It also covers how to push back in proportion to the stakes, and the anti-patterns to avoid (agreeing in order to please, silent scope changes, false confidence).
 - **`IMPROVEMENT.md`.** When to reflect (after incidents, at milestones, or when you ask), where each lesson goes, and how the harness changes itself: red → green → no regressions → record.
-- **`.ebe/PROJECT.md`.** Written by setup from what it found in your repo and your four answers. It's yours: edit it, and retros update it.
+- **`.henshin/PROJECT.md`.** Written by setup from what it found in your repo and your four answers. It's yours: edit it, and retros update it.
 
 Precedence: the core principles are defaults. Your explicit requests, project-specific instructions such as `PROJECT.md`, and evidence measured in your codebase all override them.
 
@@ -49,7 +49,7 @@ sequenceDiagram
   participant A as Agent
   participant I as install.py
   participant V as verify.py
-  You->>A: any request (or /ebe:setup)
+  You->>A: any request (or /henshin:setup)
   A->>You: offer setup once (your request waits)
   A->>A: read the repo: stack, tests, CI, history, hotspots, sensitive code
   A->>You: one dialog, four questions
@@ -58,12 +58,12 @@ sequenceDiagram
   A->>I: copy the managed core, compute settings
   A->>A: write PROJECT.md, the reviewers and settings (you approve .claude/ writes)
   A->>V: check everything, including that the hooks really block
-  A->>You: committed on ebe/setup, plus the undo command; back to your request
+  A->>You: committed on henshin/setup, plus the undo command; back to your request
 ```
 
 Mechanical steps (copying files, merging settings, checking hooks) run in tested scripts, so they work the same every time. Judgment steps (what the repo is, which risks matter, which checks each reviewer runs) stay with the agent.
 
-**Re-running setup** reads your existing `PROJECT.md`, uses it as the defaults, and shows only what would change. It replaces `.ebe/core/` and never overwrites the files you own.
+**Re-running setup** reads your existing `PROJECT.md`, uses it as the defaults, and shows only what would change. It replaces `.henshin/core/` and never overwrites the files you own.
 
 ## Hooks in detail
 
@@ -73,15 +73,15 @@ Mechanical steps (copying files, merging settings, checking hooks) run in tested
 | Tests gate | When the agent is about to stop | Code changed and the fast test command fails | Docs- and harness-only changes; a test command that times out (it doesn't block); a second stop in a row |
 | Setup offer | At session start | Never blocks | Stays silent once set up, or after you choose "don't offer again" |
 
-The test command lives in `.ebe/hooks.env` (`EBE_TEST_CMD`, `EBE_TEST_TIMEOUT`), so you can change it without touching settings.
+The test command lives in `.henshin/hooks.env` (`HENSHIN_TEST_CMD`, `HENSHIN_TEST_TIMEOUT`), so you can change it without touching settings.
 
 ## Ownership: what updates, what's yours
 
 | Path | Owner | On update |
 |---|---|---|
-| `.ebe/core/` | ebe | Replaced |
-| `AGENTS.md` block between `ebe:begin` / `ebe:end` | ebe | Replaced; text outside the block is kept |
-| `.ebe/PROJECT.md`, `.ebe/LEARNINGS.md`, `.ebe/evals/scenarios.local.json` | You | Never overwritten |
+| `.henshin/core/` | henshin | Replaced |
+| `AGENTS.md` block between `henshin:begin` / `henshin:end` | henshin | Replaced; text outside the block is kept |
+| `.henshin/PROJECT.md`, `.henshin/LEARNINGS.md`, `.henshin/evals/scenarios.local.json` | You | Never overwritten |
 | `.claude/agents/*-reviewer.md`, `.claude/settings.json` | You (written by setup with your approval) | Merged; your entries are kept |
 
 ## How the harness improves itself

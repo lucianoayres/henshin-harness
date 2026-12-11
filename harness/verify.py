@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that an ebe setup works. Prints JSON [{check, ok, detail}]; exit 1 if any check fails."""
+"""Check that an henshin setup works. Prints JSON [{check, ok, detail}]; exit 1 if any check fails."""
 import argparse
 import json
 import re
@@ -12,20 +12,20 @@ CORE = ["CORE.md", "COLLABORATION.md", "IMPROVEMENT.md", "VERSION", "hooks/guard
 
 
 def hook(repo, name, payload):
-    return subprocess.run([sys.executable, str(repo / ".ebe/core/hooks" / name)], input=json.dumps(payload),
+    return subprocess.run([sys.executable, str(repo / ".henshin/core/hooks" / name)], input=json.dumps(payload),
                           capture_output=True, text=True, cwd=repo, timeout=300).returncode
 
 
 def checks(repo):
     r = []
     add = lambda name, ok, detail="": r.append({"check": name, "ok": bool(ok), "detail": detail})
-    missing = [f for f in CORE if not (repo / ".ebe/core" / f).exists()]
+    missing = [f for f in CORE if not (repo / ".henshin/core" / f).exists()]
     add("core files", not missing, "missing: " + ", ".join(missing) if missing else "")
     claude = (repo / "CLAUDE.md").read_text() if (repo / "CLAUDE.md").exists() else ""
-    add("CLAUDE.md imports", all(i in claude for i in ["@AGENTS.md", "@.ebe/core/CORE.md", "@.ebe/PROJECT.md"]))
+    add("CLAUDE.md imports", all(i in claude for i in ["@AGENTS.md", "@.henshin/core/CORE.md", "@.henshin/PROJECT.md"]))
     agents = (repo / "AGENTS.md").read_text() if (repo / "AGENTS.md").exists() else ""
-    add("AGENTS.md block", "ebe:begin" in agents and "ebe:end" in agents)
-    project = repo / ".ebe/PROJECT.md"
+    add("AGENTS.md block", "henshin:begin" in agents and "henshin:end" in agents)
+    project = repo / ".henshin/PROJECT.md"
     add("PROJECT.md filled", project.exists() and "{{" not in project.read_text(),
         "" if project.exists() else "missing")
     bad = []
@@ -40,8 +40,8 @@ def checks(repo):
         add("guard allows lease on a branch",
             hook(repo, "guard_force_push.py", {"tool_input": {"command": "git push --force-with-lease origin feat/x"}, "cwd": str(repo)}) == 0)
         add("tests hook runs", hook(repo, "tests_on_change.py", {"cwd": str(repo)}) == 0)
-    env = (repo / ".ebe/hooks.env").read_text() if (repo / ".ebe/hooks.env").exists() else ""
-    tests_on = bool(re.search(r'^EBE_TEST_CMD="[^"]+"', env, re.M))
+    env = (repo / ".henshin/hooks.env").read_text() if (repo / ".henshin/hooks.env").exists() else ""
+    tests_on = bool(re.search(r'^HENSHIN_TEST_CMD="[^"]+"', env, re.M))
     try:
         hooks = json.loads((repo / ".claude/settings.json").read_text()).get("hooks", {})
     except Exception:

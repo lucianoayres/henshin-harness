@@ -1,5 +1,5 @@
-<!-- ebe:begin (managed by /ebe:setup and /ebe:update; edit outside this block) -->
+<!-- henshin:begin (managed by /henshin:setup and /henshin:update; edit outside this block) -->
 ## Engineering harness
-This project uses the evidence-based-engineering harness.
-Before any work, read `.ebe/core/CORE.md`, then `.ebe/PROJECT.md`.
-<!-- ebe:end -->
+This project uses the henshin harness.
+Before any work, read `.henshin/core/CORE.md`, then `.henshin/PROJECT.md`.
+<!-- henshin:end -->

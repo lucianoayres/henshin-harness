@@ -1,14 +1,14 @@
 {
-  "name": "evidence-based-engineering",
-  "description": "Evidence-based engineering harness for AI coding agents.",
+  "name": "henshin-harness",
+  "description": "henshin, the evolving agent harness.",
   "owner": {
     "name": "Luciano Ayres"
   },
   "plugins": [
     {
-      "name": "ebe",
+      "name": "henshin",
       "source": "./",
-      "description": "Evidence-based engineering harness with first-run setup (/ebe:setup)."
+      "description": "The evolving agent harness, with first-run setup (/henshin:setup)."
     }
   ]
 }

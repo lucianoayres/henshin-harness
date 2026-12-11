@@ -1,18 +1,18 @@
 ---
 name: setup
-description: First-run setup (or reconfiguration) of the evidence-based-engineering (ebe) harness in the current repository. Reads the repo, asks four questions, then writes PROJECT.md, reviewer subagents and hooks after one confirmation. Use when the user runs /ebe:setup, accepts the ebe setup offer, or asks to set up, reconfigure or re-run the ebe harness.
+description: First-run setup (or reconfiguration) of the henshin harness in the current repository. Reads the repo, asks four questions, then writes PROJECT.md, reviewer subagents and hooks after one confirmation. Use when the user runs /henshin:setup, accepts the henshin setup offer, or asks to set up, reconfigure or re-run the henshin harness.
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git:*), Bash(wc:*), Bash(ls:*), Bash(find:*), Bash(grep:*), Bash(head:*), Bash(sort:*), Bash(uniq:*), Bash(mkdir:*), Bash(cp:*), Bash(chmod:*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/harness/install.py:*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/harness/verify.py:*), Bash(python3 -m pytest:*), Bash(pytest:*), Bash(npm test:*), Bash(npx vitest run:*), Bash(go test:*), Bash(cargo test:*), Bash(echo:*), Bash(test:*), Bash(cat:*)
 ---
 
-# ebe setup
+# henshin setup
 
-You are setting up the evidence-based-engineering harness for this repository and its human. The human's time is the scarce resource. Aim for **3 interactions in total** (their request, one answer batch, one confirmation) and about 2 minutes. Read, infer and propose; don't interview.
+You are setting up the henshin harness for this repository and its human. The human's time is the scarce resource. Aim for **3 interactions in total** (their request, one answer batch, one confirmation) and about 2 minutes. Read, infer and propose; don't interview.
 
 **Paths.** `PLUGIN` = `${CLAUDE_PLUGIN_ROOT}`. If that appears unexpanded, `PLUGIN` is two directories above this skill's base directory. Only the installer runs from `PLUGIN`. Everything else you read is inside the repo once the installer has run. `REPO` = the git root of the current working directory.
 
 ## 0. Preconditions
 - If REPO is not a git repository, say so in one line, offer to run `git init`, and stop until the human answers.
-- If `REPO/.ebe/PROJECT.md` exists, this is a **re-run**. Read it and use its values as the defaults in step 2. In step 3, show only what would change. Never overwrite `PROJECT.md`, `LEARNINGS.md` or local scenarios wholesale: edit them in place.
+- If `REPO/.henshin/PROJECT.md` exists, this is a **re-run**. Read it and use its values as the defaults in step 2. In step 3, show only what would change. Never overwrite `PROJECT.md`, `LEARNINGS.md` or local scenarios wholesale: edit them in place.
 
 ## 1. Read the repo (no changes)
 Say one line ("Reading the repo, no changes…"), then gather the following. Mark each finding **✓ verified** (seen directly) or **~ inferred**.
@@ -44,7 +44,7 @@ Derive the following from the answers and findings:
 - **Permissions** (for `.claude/settings.json`). `ask`: `Bash(git push:*)`, deploy commands found in CI, migration commands, `Bash(rm -rf:*)`. Conservative adds `Bash(git commit:*)`. Autonomous moves `Bash(git push:*)` and `Bash(gh pr create:*)` to `allow`; the force-push guard still protects main.
 - **Hooks.** The `guard-force-push` hook is always on. The `tests-on-change` hook is on unless the stage is Prototype, and it uses the fastest reliable test command found.
 
-Show the plan: every file to create (`+`) or change (`~`), with a short reason for each; what each hook runs; and the commit plan. If the current branch is `main` or `master`, the commit goes on a new branch `ebe/setup`. Then call **AskUserQuestion once**: "Write and commit (Recommended)" / "Write, don't commit" / "Change answers". On "Change answers", go back to step 2.
+Show the plan: every file to create (`+`) or change (`~`), with a short reason for each; what each hook runs; and the commit plan. If the current branch is `main` or `master`, the commit goes on a new branch `henshin/setup`. Then call **AskUserQuestion once**: "Write and commit (Recommended)" / "Write, don't commit" / "Change answers". On "Change answers", go back to step 2.
 
 ## 4. Write
 **a. Mechanical part: run the installer once.** It is idempotent and preserves existing content.
@@ -55,16 +55,16 @@ python3 "PLUGIN/harness/install.py" --repo . --test-cmd "<fast test command, or 
 ```
 
 The installer does the following:
-- Installs the managed core in `.ebe/core/`: CORE, COLLABORATION, IMPROVEMENT, roles, hooks, templates and VERSION.
-- Creates `.ebe/LEARNINGS.md` and `.ebe/evals/scenarios.local.json` if they're missing, and writes `.ebe/hooks.env`.
+- Installs the managed core in `.henshin/core/`: CORE, COLLABORATION, IMPROVEMENT, roles, hooks, templates and VERSION.
+- Creates `.henshin/LEARNINGS.md` and `.henshin/evals/scenarios.local.json` if they're missing, and writes `.henshin/hooks.env`.
 - Adds the managed block to `AGENTS.md` and the imports to `CLAUDE.md`, keeping existing text.
 - Computes the merged `.claude/settings.json` (hooks, permissions, plugin pinned for teammates) but does **not** write it.
 
 It prints JSON with what it created and changed, plus `settings`. If tests already fail, build the test command so those known failures don't block unrelated work (e.g. pytest `--deselect <id>`).
 
 **b. Judgment part: write these yourself.**
-- `.ebe/PROJECT.md` from `.ebe/core/templates/PROJECT.md`. Use real findings and answers, and leave no `{{…}}`.
-- `.claude/agents/<lens>-reviewer.md` for each chosen reviewer, from `.ebe/core/templates/agent.md`. Each gets **3–5 checks specific to this repo**, taken from the findings (real paths, real surfaces), with no generic filler.
+- `.henshin/PROJECT.md` from `.henshin/core/templates/PROJECT.md`. Use real findings and answers, and leave no `{{…}}`.
+- `.claude/agents/<lens>-reviewer.md` for each chosen reviewer, from `.henshin/core/templates/agent.md`. Each gets **3–5 checks specific to this repo**, taken from the findings (real paths, real surfaces), with no generic filler.
 - `.claude/settings.json`: write the installer's `settings` object exactly as given.
 
 Claude Code asks the human to approve writes under `.claude/`. That's intended: hooks that run commands are configured there, and the human should approve them in Claude Code's own prompt. Before the first of these writes, say so in one line. Never write `.claude/` files through a script.
@@ -84,6 +84,6 @@ Run `python3 "PLUGIN/harness/verify.py" --repo .` and report its checks, one lin
 Add "– baseline eval: skipped (optional; costs money)". Fix any ✗ and run it again. If you can't fix one, say so plainly.
 
 ## 6. Commit and hand off
-- On "Write and commit": if needed, `git switch -c ebe/setup`; `git add` only the files setup wrote; commit `chore: set up ebe harness <version>`.
-- End with at most 4 lines: what was set up, the commit or the uncommitted state, and the one command to undo (`git switch - && git branch -D ebe/setup`, or `git checkout -- . && git clean` on the listed files).
-- If the human had a task waiting when setup was offered, say "Back to your task: …" and continue with it, following `.ebe/core/CORE.md` from now on.
+- On "Write and commit": if needed, `git switch -c henshin/setup`; `git add` only the files setup wrote; commit `chore: set up henshin harness <version>`.
+- End with at most 4 lines: what was set up, the commit or the uncommitted state, and the one command to undo (`git switch - && git branch -D henshin/setup`, or `git checkout -- . && git clean` on the listed files).
+- If the human had a task waiting when setup was offered, say "Back to your task: …" and continue with it, following `.henshin/core/CORE.md` from now on.

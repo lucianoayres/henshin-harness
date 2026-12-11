@@ -15,6 +15,13 @@ Entry format:
 
 ---
 
+## 2026-12-11 — Renamed to henshin (変身, "transformation")
+- **Trigger:** The human chose a new name: henshin, "the evolving agent harness".
+- **What happened:** Plugin `ebe` → `henshin` (`/henshin:setup`), marketplace and repo → `henshin-harness`, project folder `.ebe/` → `.henshin/`, `EBE_TEST_CMD` → `HENSHIN_TEST_CMD`, setup branch `ebe/setup` → `henshin/setup`. Entries below this one keep the old names as they were written.
+- **Root cause:** n/a (naming decision).
+- **Change:** Version 0.2.0. Projects set up with 0.1.0 have to re-run setup; no migration is provided because no external projects existed yet.
+- **Status:** confirmed
+
 ## 2026-12-11 — The documented install command didn't exist
 - **Trigger:** Rewriting the README with animated demos.
 - **What happened:** The README told users to run `/plugin install ebe --marketplace lucianoayres/evidence-based-engineering`, which isn't valid syntax. It had been written from memory and never run. Installing in a throwaway config directory (`CLAUDE_CONFIG_DIR`) showed the real two steps: `claude plugin marketplace add …`, then `claude plugin install ebe@evidence-based-engineering`. Both succeeded against the public repo.

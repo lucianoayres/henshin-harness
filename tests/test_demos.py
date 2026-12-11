@@ -55,7 +55,7 @@ class Render(unittest.TestCase):
 
 class Demos(unittest.TestCase):
     def test_guard_message_comes_from_the_real_hook(self):
-        self.assertTrue(build.capture_guard().startswith("Blocked by ebe: force-push to main"))
+        self.assertTrue(build.capture_guard().startswith("Blocked by henshin: force-push to main"))
 
     def test_tests_gate_message_comes_from_the_real_hook(self):
         reason = build.capture_tests_gate()

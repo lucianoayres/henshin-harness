@@ -1,6 +1,6 @@
 # Roadmap: works with any agent, never goes stale
 
-Most shared agent harnesses rot. Agent tools change their paths, hooks and formats every few weeks, and models improve until old rules become noise. ebe's core promise is to stay current, and to say so honestly when it can't.
+Most shared agent harnesses rot. Agent tools change their paths, hooks and formats every few weeks, and models improve until old rules become noise. henshin's core promise is to stay current, and to say so honestly when it can't.
 
 ## Two ways a harness goes stale
 
@@ -24,7 +24,7 @@ The harness lists **promises**, not files: guidance loads, force-pushes are bloc
 
 ## No API keys, ever
 
-You already have Claude Code or Codex installed and signed in, and that is all ebe uses:
+You already have Claude Code or Codex installed and signed in, and that is all henshin uses:
 - **Live checks run on your machine** through the agent you already have (`claude -p` or `codex exec`), under your existing login.
 - **CI runs only what needs no model:** unit tests, plugin validation, demo freshness, and fetching and diffing upstream docs and changelogs.
 - **When upstream changes,** CI opens an issue with the diff. The triage itself (interpreting the change and drafting the adapter update and test) runs in a maintainer's or contributor's own agent.
@@ -35,7 +35,7 @@ You already have Claude Code or Codex installed and signed in, and that is all e
 |---|---|---|
 | Tools | Weekly upstream diff, or a new CLI version on your machine | Triage drafts the adapter change, an updated capability entry and a test; it merges only if live conformance tests pass |
 | Models | A new model release | Evals re-run with each rule removed in turn; rules with no measurable effect in two runs in a row get a removal PR |
-| Projects | `ebe doctor` / `ebe update` | Compares your installed CLI versions with the versions ebe was verified against, runs the conformance tests locally, and refreshes managed files without touching yours |
+| Projects | `henshin doctor` / `henshin update` | Compares your installed CLI versions with the versions henshin was verified against, runs the conformance tests locally, and refreshes managed files without touching yours |
 
 **Merge policy.** A PR that only adds or updates adapter details can merge on its own once every test passes. A PR that removes a rule, touches a safety hook or changes an eval rubric waits for a maintainer.
 
@@ -57,6 +57,6 @@ You already have Claude Code or Codex installed and signed in, and that is all e
 | M4 | Keyless CI plus the local conformance runner and a freshness badge | CI is green with no secrets, and a deliberately broken adapter turns the local run red |
 | M5 | Upstream watcher and triage | Replaying a historical release note against an old snapshot produces the correct adapter PR |
 | M6 | Model-drift loop (removing one rule at a time) | First report, with one keep-or-remove decision backed by confidence intervals |
-| M7 | `ebe doctor` and `ebe update` | Updating the sandbox from v0.1 to v0.2 keeps `PROJECT.md` and `LEARNINGS.md` byte-identical, and `doctor` flags a CLI newer than the verified version |
+| M7 | `henshin doctor` and `henshin update` | Updating the sandbox from v0.1 to v0.2 keeps `PROJECT.md` and `LEARNINGS.md` byte-identical, and `doctor` flags a CLI newer than the verified version |
 
 Other agents (Gemini CLI, Cursor, Copilot) join once they pass the same conformance tests.

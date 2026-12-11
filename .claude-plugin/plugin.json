@@ -1,11 +1,20 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
-  "name": "ebe",
-  "version": "0.1.0",
-  "description": "Evidence-based engineering harness: research-backed agent guidance, teammate-style collaboration, eval-gated self-improvement, and a first-run setup that tailors reviewers and hooks to your project.",
-  "author": { "name": "Luciano Ayres" },
-  "homepage": "https://github.com/lucianoayres/evidence-based-engineering",
-  "repository": "https://github.com/lucianoayres/evidence-based-engineering",
+  "name": "henshin",
+  "version": "0.2.0",
+  "description": "The evolving agent harness: research-backed guidance, a teammate that pushes back, hooks that guarantee the basics, and retros that improve it. First-run setup with /henshin:setup.",
+  "author": {
+    "name": "Luciano Ayres"
+  },
+  "homepage": "https://github.com/lucianoayres/henshin-harness",
+  "repository": "https://github.com/lucianoayres/henshin-harness",
   "license": "MIT",
-  "keywords": ["agents", "tdd", "code-review", "retrospectives", "evals"]
+  "keywords": [
+    "agents",
+    "harness",
+    "tdd",
+    "code-review",
+    "retrospectives",
+    "evals"
+  ]
 }

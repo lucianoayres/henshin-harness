@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build a disposable sample repo ("harbor-bookings") for trying /ebe:setup.
-# Usage: examples/make-sandbox.sh [target-dir]   (default: ~/ebe-sandbox/harbor-bookings)
+# Build a disposable sample repo ("harbor-bookings") for trying /henshin:setup.
+# Usage: examples/make-sandbox.sh [target-dir]   (default: ~/henshin-sandbox/harbor-bookings)
 # Everything here is fictional. Tests need only python3 + pytest.
 set -euo pipefail
-DIR="${1:-$HOME/ebe-sandbox/harbor-bookings}"
+DIR="${1:-$HOME/henshin-sandbox/harbor-bookings}"
 if [ -e "$DIR" ]; then echo "Refusing: $DIR already exists. Remove it or pass another path." >&2; exit 1; fi
 mkdir -p "$DIR" && cd "$DIR"
 git init -q -b main

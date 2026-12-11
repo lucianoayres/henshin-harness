@@ -36,10 +36,10 @@ def check_push(args, cwd):
     if not targets:
         targets = {current_branch(cwd)}
     if targets & PROTECTED:
-        return (f"Blocked by ebe: force-push to {', '.join(sorted(targets & PROTECTED))} rewrites shared history. "
+        return (f"Blocked by henshin: force-push to {', '.join(sorted(targets & PROTECTED))} rewrites shared history. "
                 "Ask the human first; if they agree, they can run it themselves.")
     if hard or plus:
-        return "Blocked by ebe: plain force-push. Use --force-with-lease so you can't overwrite commits you haven't seen."
+        return "Blocked by henshin: plain force-push. Use --force-with-lease so you can't overwrite commits you haven't seen."
     return None
 
 
@@ -47,7 +47,7 @@ def main():
     try:
         data = json.load(sys.stdin)
     except Exception:
-        print("ebe guard: unreadable hook input; allowing.", file=sys.stderr)
+        print("henshin guard: unreadable hook input; allowing.", file=sys.stderr)
         return 0
     command = (data.get("tool_input") or {}).get("command", "")
     cwd = data.get("cwd") or None

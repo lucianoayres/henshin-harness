@@ -59,8 +59,8 @@ def capture_tests_gate():
         root = Path(d)
         (root / "refunds.py").write_text("def refund_cents(total, share):\n    return total\n")
         (root / "test_refunds.py").write_text(TEST)
-        (root / ".ebe").mkdir()
-        (root / ".ebe" / "hooks.env").write_text('EBE_TEST_CMD="python3 -m unittest -q"\n')
+        (root / ".henshin").mkdir()
+        (root / ".henshin" / "hooks.env").write_text('HENSHIN_TEST_CMD="python3 -m unittest -q"\n')
         for cmd in (["git", "init", "-q"], ["git", "add", "."],
                     ["git", "-c", "user.name=demo", "-c", "user.email=demo@example.com",
                      "commit", "-qm", "init"]):
@@ -92,15 +92,15 @@ def say(text, width=84):
 
 def demo_setup():
     d = Demo("Install, then set up in Claude Code (about 2 minutes)", rows=16)
-    d.type(SHELL, "claude plugin marketplace add lucianoayres/evidence-based-engineering", cps=45)
-    d.line("{g}✔{/} Successfully added marketplace: evidence-based-engineering", 0.6)
-    d.type(SHELL, "claude plugin install ebe@evidence-based-engineering", cps=45)
-    d.line("{g}✔{/} Successfully installed plugin: ebe@evidence-based-engineering", 0.6)
+    d.type(SHELL, "claude plugin marketplace add lucianoayres/henshin-harness", cps=45)
+    d.line("{g}✔{/} Successfully added marketplace: henshin-harness", 0.6)
+    d.type(SHELL, "claude plugin install henshin@henshin-harness", cps=45)
+    d.line("{g}✔{/} Successfully installed plugin: henshin@henshin-harness", 0.6)
     d.type(SHELL, "claude", after=0.8)
 
     d.clear()
     d.type(YOU, "Add partial refunds for cancellations made 24-72h ahead", user=True)
-    d.lines(say("This repo has no ebe harness yet. Set it up first? It takes about 2 minutes, "
+    d.lines(say("This repo has no henshin harness yet. Set it up first? It takes about 2 minutes, "
                 "and your task waits."), 0.5)
     d.line("  {b}1.{/} Set up now {d}(recommended){/}    {b}2.{/} Your task first    "
            "{b}3.{/} Don't offer again", 0.2)
@@ -120,7 +120,7 @@ def demo_setup():
              "  Autonomy     {c}❯ Balanced (Recommended){/}    Conservative    Autonomous",
              "  Priorities   {c}❯ Correctness & security first (Recommended){/}    …"], 0.9)
     d.line("{m}●{/} Plan {d}(nothing written yet){/}", 0.9)
-    plan = [("{g}+{/}", ".ebe/PROJECT.md", "context, your role, hotspots, known issues"),
+    plan = [("{g}+{/}", ".henshin/PROJECT.md", "context, your role, hotspots, known issues"),
             ("{g}+{/}", ".claude/agents/security-reviewer.md", "Stripe webhooks, JWT secret, PII"),
             ("{g}+{/}", ".claude/agents/ux-reviewer.md", "you lean backend; Checkout.tsx is hot"),
             ("{g}+{/}", ".claude/agents/architecture-reviewer.md", "production, 3 contributors"),
@@ -128,7 +128,7 @@ def demo_setup():
             ("", "", "push / deploy / migrations"),
             ("{y}~{/}", "CLAUDE.md, AGENTS.md", "imports added, your text kept")]
     d.lines([f"  {m or ' '} {p:<40} {w}" for m, p, w in plan] + [
-            "  Commit on a new branch: ebe/setup"], 0.3)
+            "  Commit on a new branch: henshin/setup"], 0.3)
     d.line("  {c}❯ Write and commit (Recommended){/}    Write, don't commit    Change answers", 0.5)
     d.wait(2.5)
 
@@ -140,7 +140,7 @@ def demo_setup():
              "  {g}✓{/} reviewers parse   {g}✓{/} guard blocks force-push to main",
              "  {g}✓{/} guard allows lease on a branch   {g}✓{/} tests hook runs   "
              "{g}✓{/} settings hooks"], 0.4)
-    d.line("{m}●{/} Committed on {b}ebe/setup{/}. Undo: {d}git switch - && git branch -D ebe/setup{/}", 0.8)
+    d.line("{m}●{/} Committed on {b}henshin/setup{/}. Undo: {d}git switch - && git branch -D henshin/setup{/}", 0.8)
     d.lines(say("Back to your task: partial refunds. They live in refunds.py, where a test "
                 "already fails, so I'll start there, with a failing test for the 24-72h rule."), 0.9)
     return d
@@ -211,13 +211,13 @@ def demo_retro():
                 "refunds.py and nothing tested the half-cent case."), 1.0)
     d.lines(say("What worked: the tests gate caught my first fix before I called it done.", 84), 0.4)
     d.line("  Proposed changes {d}(yours to approve){/}:", 0.6)
-    d.lines(["  {g}+{/} .ebe/PROJECT.md    Domain rule: money is integer cents; round half-up,",
+    d.lines(["  {g}+{/} .henshin/PROJECT.md    Domain rule: money is integer cents; round half-up,",
              "                       in the customer's favour; boundary tests for every change.",
-             "  {g}+{/} .ebe/LEARNINGS.md  Float money caused a refund rounding bug (with evidence)"], 0.3)
+             "  {g}+{/} .henshin/LEARNINGS.md  Float money caused a refund rounding bug (with evidence)"], 0.3)
     d.line("  Add both?", 0.4)
     d.type(YOU, "yes", user=True)
-    d.line(tool("Update", ".ebe/PROJECT.md"), 0.6)
-    d.line(tool("Update", ".ebe/LEARNINGS.md"), 0.3)
+    d.line(tool("Update", ".henshin/PROJECT.md"), 0.6)
+    d.line(tool("Update", ".henshin/LEARNINGS.md"), 0.3)
     d.lines(say("Added. Every session in this repo now starts with that rule loaded."), 0.6)
     return d
 

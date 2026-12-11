@@ -143,7 +143,7 @@ def main():
     if args.only:
         scenarios = [s for s in scenarios if s["id"] in args.only]
     guidance = {f: (ROOT / f).read_text() for f in GUIDANCE_FILES}
-    cwd = tempfile.mkdtemp(prefix="ebe-eval-")  # empty dir: no project CLAUDE.md leaks in
+    cwd = tempfile.mkdtemp(prefix="henshin-eval-")  # empty dir: no project CLAUDE.md leaks in
 
     jobs = [(s, c, r, guidance, cwd, args.model)
             for s in scenarios for c in CONDITIONS for r in range(1, args.reps + 1)]

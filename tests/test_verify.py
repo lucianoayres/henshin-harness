@@ -16,14 +16,14 @@ def run(script, repo, *args):
 
 class Verify(unittest.TestCase):
     def setUp(self):
-        self.repo = tempfile.mkdtemp(prefix="ebe-verify-")
+        self.repo = tempfile.mkdtemp(prefix="henshin-verify-")
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=self.repo, check=True)
         out = json.loads(run(INSTALL, self.repo, "--test-cmd", "true").stdout)
         Path(self.repo, ".claude/agents").mkdir(parents=True)
         Path(self.repo, ".claude/settings.json").write_text(json.dumps(out["settings"]))
         Path(self.repo, ".claude/agents/security-reviewer.md").write_text(
             "---\nname: security-reviewer\ndescription: Read-only security review.\ntools: Read\n---\nbody\n")
-        Path(self.repo, ".ebe/PROJECT.md").write_text("# PROJECT.md — x\n")
+        Path(self.repo, ".henshin/PROJECT.md").write_text("# PROJECT.md — x\n")
 
     def report(self):
         p = run(VERIFY, self.repo)
@@ -39,7 +39,7 @@ class Verify(unittest.TestCase):
             self.assertIn(name, checks)
 
     def test_unfilled_project_md_fails(self):
-        Path(self.repo, ".ebe/PROJECT.md").write_text("Purpose: {{purpose}}\n")
+        Path(self.repo, ".henshin/PROJECT.md").write_text("Purpose: {{purpose}}\n")
         code, checks = self.report()
         self.assertEqual(code, 1)
         self.assertFalse(checks["PROJECT.md filled"])

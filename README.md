@@ -1,43 +1,50 @@
-# evidence-based-engineering (ebe)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo-light.svg" alt="henshin harness" width="400">
+  </picture>
+</p>
+
+<p align="center"><strong>The evolving agent harness.</strong><br>Adapt. Learn. Transform.</p>
 
 **Turn your coding agent into a senior teammate who follows the research, tells you when you're wrong, and gets better every week.**
 
-ebe is a harness for AI coding agents. One command reads your repo, asks you four questions, and sets up:
+*Henshin* (変身) is Japanese for transformation. It's a harness for AI coding agents: one command reads your repo, asks you four questions, and sets up:
 - **Guidance** that sharpens the agent's judgment with what software-engineering research actually supports (TDD, small batches, hotspots, deep modules) without limiting it to a checklist.
 - **A teammate, not an order-taker.** The agent pushes back with evidence, offers options, and leaves the decisions that are yours to you.
 - **Guarantees as hooks.** No force-pushes to `main`. The agent can't call a change "done" while tests fail.
 - **A loop that learns.** Retros turn into project rules, and every change to the harness itself must pass its evals.
 
-<p align="center"><img src="docs/demos/setup.svg" alt="Animated demo: installing ebe, then /ebe:setup reads the repo, asks four questions, shows a plan, writes, verifies and commits on a branch" width="100%"></p>
+<p align="center"><img src="docs/demos/setup.svg" alt="Animated demo: installing henshin, then /henshin:setup reads the repo, asks four questions, shows a plan, writes, verifies and commits on a branch" width="100%"></p>
 
 ## Quick start
 
 You need [Claude Code](https://claude.com/claude-code) and a git repository. No API keys, no accounts, nothing to configure.
 
 ```bash
-claude plugin marketplace add lucianoayres/evidence-based-engineering
+claude plugin marketplace add lucianoayres/henshin-harness
 ```
 
 ```bash
-claude plugin install ebe@evidence-based-engineering
+claude plugin install henshin@henshin-harness
 ```
 
-Open `claude` in your repo and ask for anything. ebe offers setup once, and your request waits. Or run `/ebe:setup` yourself.
+Open `claude` in your repo and ask for anything. henshin offers setup once, and your request waits. Or run `/henshin:setup` yourself.
 
-Setup takes about two minutes and three interactions: your request, one dialog with four questions, and one "yes" to the plan. Nothing is written before that "yes", and everything lands on an `ebe/setup` branch you can delete.
+Setup takes about two minutes and three interactions: your request, one dialog with four questions, and one "yes" to the plan. Nothing is written before that "yes", and everything lands on an `henshin/setup` branch you can delete.
 
 **Not ready to touch a real repo?** Try it on a realistic sandbox (FastAPI, React, Stripe, 14 months of history, one failing test):
 
 ```bash
-git clone https://github.com/lucianoayres/evidence-based-engineering ~/evidence-based-engineering
+git clone https://github.com/lucianoayres/henshin-harness ~/henshin-harness
 ```
 
 ```bash
-~/evidence-based-engineering/examples/make-sandbox.sh
+~/henshin-harness/examples/make-sandbox.sh
 ```
 
 ```bash
-cd ~/ebe-sandbox/harbor-bookings && claude --plugin-dir ~/evidence-based-engineering
+cd ~/henshin-sandbox/harbor-bookings && claude --plugin-dir ~/henshin-harness
 ```
 
 ## What changes, day to day
@@ -58,7 +65,7 @@ Instructions are suggestions to a model. Hooks are not. Force-pushes to `main` a
 <img src="docs/demos/guard.svg" alt="Animated demo: the agent tries git push --force origin main, the hook blocks it, and the agent offers a branch and PR instead" width="100%">
 
 ### Your team gets better every week
-Ask for a retro after an incident or at the end of a sprint. The agent proposes concrete changes: project rules in `.ebe/PROJECT.md`, and evidence in `.ebe/LEARNINGS.md`. They apply only once you approve them, and every future session starts with them.
+Ask for a retro after an incident or at the end of a sprint. The agent proposes concrete changes: project rules in `.henshin/PROJECT.md`, and evidence in `.henshin/LEARNINGS.md`. They apply only once you approve them, and every future session starts with them.
 
 <img src="docs/demos/retro.svg" alt="Animated demo: a retro turns a rounding bug into a project rule and a learning entry" width="100%">
 
@@ -69,10 +76,10 @@ Ask for a retro after an incident or at the end of a sprint. The agent proposes 
 ```
 AGENTS.md                      + a short managed block (your text is kept)
 CLAUDE.md                      + imports, because Claude Code doesn't read AGENTS.md
-.ebe/core/                     the harness itself; replaced on update, don't edit
-.ebe/PROJECT.md                yours: purpose, stage, your role, autonomy, hotspots, rules
-.ebe/LEARNINGS.md              yours: what the team learned, with evidence
-.ebe/hooks.env                 the fast test command the tests gate runs
+.henshin/core/                     the harness itself; replaced on update, don't edit
+.henshin/PROJECT.md                yours: purpose, stage, your role, autonomy, hotspots, rules
+.henshin/LEARNINGS.md              yours: what the team learned, with evidence
+.henshin/hooks.env                 the fast test command the tests gate runs
 .claude/agents/*-reviewer.md   read-only reviewers, only for the lenses your repo needs
 .claude/settings.json          hooks and ask-first rules (Claude Code asks you to approve them)
 ```
@@ -99,9 +106,9 @@ An agent is listed as supported only once it passes live tests against its lates
 
 **Does it restrict what the agent can do?** No. The guidance is meant to sharpen the agent's judgment, not replace it. The only hard limits are the ones you can see in `.claude/settings.json`, and you approve those.
 
-**Does it send my code anywhere?** No. ebe has no server, no telemetry and no API keys. Everything runs in your agent, on your machine.
+**Does it send my code anywhere?** No. henshin has no server, no telemetry and no API keys. Everything runs in your agent, on your machine.
 
-**How do I update or remove it?** Update with `claude plugin update ebe@evidence-based-engineering`, then run `/ebe:setup` again: it shows only what would change and never overwrites your `PROJECT.md` or `LEARNINGS.md`. To remove it, delete the `ebe/setup` branch or the files listed above.
+**How do I update or remove it?** Update with `claude plugin update henshin@henshin-harness`, then run `/henshin:setup` again: it shows only what would change and never overwrites your `PROJECT.md` or `LEARNINGS.md`. To remove it, delete the `henshin/setup` branch or the files listed above.
 
 **What if my tests are slow or already failing?** Setup picks the fastest reliable test command and excludes failures that already exist, so they don't block unrelated work. On prototypes the tests gate is off.
 
@@ -111,11 +118,11 @@ An agent is listed as supported only once it passes live tests against its lates
 
 | Path | What it is |
 |---|---|
-| `AGENTS.md`, `COLLABORATION.md`, `IMPROVEMENT.md` | The guidance (installed into projects as `.ebe/core/`) |
-| `skills/setup/` | The `/ebe:setup` process |
+| `AGENTS.md`, `COLLABORATION.md`, `IMPROVEMENT.md` | The guidance (installed into projects as `.henshin/core/`) |
+| `skills/setup/` | The `/henshin:setup` process |
 | `harness/` | Hooks, reviewer lenses, templates, `install.py` (mechanical setup), `verify.py` |
 | `evals/` | A/B behavioral evals of the guidance |
-| `docs/` | These docs and the demo generator |
+| `docs/` | These docs, the demo generator (`docs/demos/`) and the logo (`docs/assets/`) |
 | `examples/make-sandbox.sh` | Builds the sandbox repo |
 | `LEARNINGS.md` | This harness's own learnings (never copied into projects) |
 

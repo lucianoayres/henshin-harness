@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""SessionStart hook (plugin-level): offer /ebe:setup once in repos that aren't set up.
+"""SessionStart hook (plugin-level): offer /henshin:setup once in repos that aren't set up.
 
-Silent outside git, when .ebe/PROJECT.md exists, or when this clone declined
-(<git-dir>/ebe-declined, which is never committed).
+Silent outside git, when .henshin/PROJECT.md exists, or when this clone declined
+(<git-dir>/henshin-declined, which is never committed).
 """
 import json
 import os
@@ -11,13 +11,13 @@ import sys
 from pathlib import Path
 
 OFFER = (
-    "The ebe harness plugin is installed but this repository is not set up "
-    "(no .ebe/PROJECT.md). At the human's first request, before starting it, offer setup ONCE "
+    "The henshin harness plugin is installed but this repository is not set up "
+    "(no .henshin/PROJECT.md). At the human's first request, before starting it, offer setup ONCE "
     "in two or three lines: setup reads the repo, asks 4 questions in one dialog and shows "
     "every file before writing (about 2 minutes). Options: [1] Set up now, then do your task "
     "(recommended) [2] Do the task first; offer again next session [3] Don't offer again in "
-    "this clone. On 1 run /ebe:setup, then return to their task. On 3 create the empty file "
-    "$(git rev-parse --git-dir)/ebe-declined. Never block or delay their task beyond this offer."
+    "this clone. On 1 run /henshin:setup, then return to their task. On 3 create the empty file "
+    "$(git rev-parse --git-dir)/henshin-declined. Never block or delay their task beyond this offer."
 )
 
 
@@ -33,10 +33,10 @@ def main():
         data = {}
     cwd = data.get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR") or "."
     root = git(cwd, "rev-parse", "--show-toplevel")
-    if not root or (Path(root) / ".ebe" / "PROJECT.md").exists():
+    if not root or (Path(root) / ".henshin" / "PROJECT.md").exists():
         return 0
     gitdir = Path(cwd, git(cwd, "rev-parse", "--git-dir"))
-    if (gitdir / "ebe-declined").exists():
+    if (gitdir / "henshin-declined").exists():
         return 0
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": OFFER}}))
     return 0

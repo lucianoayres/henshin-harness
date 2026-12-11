@@ -1,5 +1,5 @@
 # PROJECT.md — {{repo name}}
-<!-- Written by /ebe:setup on {{date}}. Yours to edit; retros update it. -->
+<!-- Written by /henshin:setup on {{date}}. Yours to edit; retros update it. -->
 
 ## Context
 - Purpose: {{purpose and users}} ({{verified|inferred}})
@@ -27,10 +27,10 @@
 
 ## Commands
 - All tests: {{command}}
-- Fast tests (hook): {{EBE_TEST_CMD}}
+- Fast tests (hook): {{HENSHIN_TEST_CMD}}
 - Run / deploy: {{commands found}}
 
 ## Harness paths
-- Learnings log: .ebe/LEARNINGS.md
-- Local eval scenarios: .ebe/evals/scenarios.local.json
-- Managed core (replaced by /ebe:update, don't edit): .ebe/core/
+- Learnings log: .henshin/LEARNINGS.md
+- Local eval scenarios: .henshin/evals/scenarios.local.json
+- Managed core (replaced by /henshin:update, don't edit): .henshin/core/

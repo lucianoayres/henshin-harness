@@ -18,7 +18,7 @@ def git(cwd, *args):
 
 
 def make_repo(branch="main"):
-    d = tempfile.mkdtemp(prefix="ebe-hook-")
+    d = tempfile.mkdtemp(prefix="henshin-hook-")
     git(d, "init", "-q", "-b", branch)
     git(d, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "init")
     return d
@@ -74,10 +74,10 @@ class GuardForcePush(unittest.TestCase):
 class TestsOnChange(unittest.TestCase):
     def setUp(self):
         self.repo = make_repo()
-        Path(self.repo, ".ebe").mkdir()
+        Path(self.repo, ".henshin").mkdir()
 
     def env(self, cmd):
-        Path(self.repo, ".ebe", "hooks.env").write_text(f'EBE_TEST_CMD="{cmd}"\n')
+        Path(self.repo, ".henshin", "hooks.env").write_text(f'HENSHIN_TEST_CMD="{cmd}"\n')
 
     def stop(self, active=False):
         return run(TESTS, {"stop_hook_active": active, "cwd": self.repo}, self.repo)
@@ -127,17 +127,17 @@ class CheckSetup(unittest.TestCase):
         return json.loads(out)["hookSpecificOutput"]["additionalContext"] if out.strip() else ""
 
     def test_offers_setup_in_a_repo_without_project_md(self):
-        self.assertIn("/ebe:setup", self.ctx(make_repo()))
+        self.assertIn("/henshin:setup", self.ctx(make_repo()))
 
     def test_silent_when_already_set_up(self):
         repo = make_repo()
-        Path(repo, ".ebe").mkdir()
-        Path(repo, ".ebe", "PROJECT.md").write_text("# x\n")
+        Path(repo, ".henshin").mkdir()
+        Path(repo, ".henshin", "PROJECT.md").write_text("# x\n")
         self.assertEqual(self.ctx(repo), "")
 
     def test_silent_when_declined_for_this_clone(self):
         repo = make_repo()
-        Path(repo, ".git", "ebe-declined").write_text("")
+        Path(repo, ".git", "henshin-declined").write_text("")
         self.assertEqual(self.ctx(repo), "")
 
     def test_silent_outside_git(self):

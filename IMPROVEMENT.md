@@ -43,7 +43,7 @@ Route each lesson to the place that will actually change behavior:
 | How the team learns | `IMPROVEMENT.md` |
 | Anything worth remembering but not yet a rule | `LEARNINGS.md` only |
 
-In a project that adopted the harness, these files live under `.ebe/`, and `PROJECT.md` lists their paths.
+In a project that adopted the harness, these files live under `.henshin/`, and `PROJECT.md` lists their paths.
 
 Every lesson gets a dated entry in [`LEARNINGS.md`](LEARNINGS.md): trigger, what happened, root cause, change made (or why none was made), and status.
 

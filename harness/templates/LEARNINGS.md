@@ -1,6 +1,6 @@
 # LEARNINGS.md
 
-An append-only log of this team's learnings. The process is defined in `.ebe/core/IMPROVEMENT.md`. Newest entries go first.
+An append-only log of this team's learnings. The process is defined in `.henshin/core/IMPROVEMENT.md`. Newest entries go first.
 
 Entry format:
 

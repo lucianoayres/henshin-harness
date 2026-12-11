@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Mechanical half of /ebe:setup (and later /ebe:update): idempotent file installs and merges.
+"""Mechanical half of /henshin:setup (and later /henshin:update): idempotent file installs and merges.
 
-Managed (always replaced): .ebe/core/**, the ebe block in AGENTS.md, ebe hook entries.
-Project-owned (created once, never overwritten): .ebe/LEARNINGS.md, .ebe/evals/scenarios.local.json.
-Judgment files (.ebe/PROJECT.md, .claude/agents/*) are written by the agent, not here.
+Managed (always replaced): .henshin/core/**, the henshin block in AGENTS.md, henshin hook entries.
+Project-owned (created once, never overwritten): .henshin/LEARNINGS.md, .henshin/evals/scenarios.local.json.
+Judgment files (.henshin/PROJECT.md, .claude/agents/*) are written by the agent, not here.
 .claude/settings.json is merged here but NOT written: the agent writes it with its normal tools,
 so Claude Code asks the human to approve hooks in its own prompt.
 Prints JSON: {"version", "created", "changed", "settings_path", "settings"}.
@@ -16,10 +16,10 @@ from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parent.parent
 TPL = PLUGIN / "harness" / "templates"
-GUARD_CMD = 'python3 "$CLAUDE_PROJECT_DIR/.ebe/core/hooks/guard_force_push.py"'
-TESTS_CMD = 'python3 "$CLAUDE_PROJECT_DIR/.ebe/core/hooks/tests_on_change.py"'
-CLAUDE_HEADING = "# Harness (managed by ebe)"
-BLOCK_RE = re.compile(r"<!-- ebe:begin.*?<!-- ebe:end -->\n?", re.S)
+GUARD_CMD = 'python3 "$CLAUDE_PROJECT_DIR/.henshin/core/hooks/guard_force_push.py"'
+TESTS_CMD = 'python3 "$CLAUDE_PROJECT_DIR/.henshin/core/hooks/tests_on_change.py"'
+CLAUDE_HEADING = "# Harness (managed by henshin)"
+BLOCK_RE = re.compile(r"<!-- henshin:begin.*?<!-- henshin:end -->\n?", re.S)
 
 
 class Writer:
@@ -43,24 +43,24 @@ class Writer:
 
 
 def install_core(w, version):
-    w.write(".ebe/core/CORE.md", (PLUGIN / "AGENTS.md").read_text())
+    w.write(".henshin/core/CORE.md", (PLUGIN / "AGENTS.md").read_text())
     for name in ("COLLABORATION.md", "IMPROVEMENT.md"):
-        w.write(f".ebe/core/{name}", (PLUGIN / name).read_text())
+        w.write(f".henshin/core/{name}", (PLUGIN / name).read_text())
     for role in sorted((PLUGIN / "harness" / "roles").glob("*.md")):
-        w.write(f".ebe/core/roles/{role.name}", role.read_text())
+        w.write(f".henshin/core/roles/{role.name}", role.read_text())
     for hook in ("guard_force_push.py", "tests_on_change.py"):
-        w.write(f".ebe/core/hooks/{hook}", (PLUGIN / "harness" / "hooks" / hook).read_text(), 0o755)
+        w.write(f".henshin/core/hooks/{hook}", (PLUGIN / "harness" / "hooks" / hook).read_text(), 0o755)
     for tpl in ("PROJECT.md", "agent.md"):
-        w.write(f".ebe/core/templates/{tpl}", (TPL / tpl).read_text())
-    w.write(".ebe/core/VERSION", version + "\n")
+        w.write(f".henshin/core/templates/{tpl}", (TPL / tpl).read_text())
+    w.write(".henshin/core/VERSION", version + "\n")
 
 
 def install_project_files(w, test_cmd):
-    w.write_once(".ebe/LEARNINGS.md", (TPL / "LEARNINGS.md").read_text())
-    w.write_once(".ebe/evals/scenarios.local.json", "[]\n")
-    env = w.repo / ".ebe" / "hooks.env"
-    lines = [l for l in (env.read_text().splitlines() if env.exists() else []) if not l.startswith("EBE_TEST_CMD=")]
-    w.write(".ebe/hooks.env", "\n".join([f'EBE_TEST_CMD="{test_cmd}"', *lines]) + "\n")
+    w.write_once(".henshin/LEARNINGS.md", (TPL / "LEARNINGS.md").read_text())
+    w.write_once(".henshin/evals/scenarios.local.json", "[]\n")
+    env = w.repo / ".henshin" / "hooks.env"
+    lines = [l for l in (env.read_text().splitlines() if env.exists() else []) if not l.startswith("HENSHIN_TEST_CMD=")]
+    w.write(".henshin/hooks.env", "\n".join([f'HENSHIN_TEST_CMD="{test_cmd}"', *lines]) + "\n")
 
 
 def install_entry_points(w):
@@ -72,7 +72,7 @@ def install_entry_points(w):
         text = agents.read_text()
         new = BLOCK_RE.sub(lambda _: block, text) if BLOCK_RE.search(text) else text.rstrip("\n") + "\n\n" + block
         w.write("AGENTS.md", new)
-    imports = f"{CLAUDE_HEADING}\n@AGENTS.md\n@.ebe/core/CORE.md\n@.ebe/PROJECT.md\n"
+    imports = f"{CLAUDE_HEADING}\n@AGENTS.md\n@.henshin/core/CORE.md\n@.henshin/PROJECT.md\n"
     claude = w.repo / "CLAUDE.md"
     text = claude.read_text() if claude.exists() else ""
     if CLAUDE_HEADING not in text:
@@ -103,9 +103,9 @@ def merge_settings(repo, ask, allow, tests_hook):
 
     set_hook("PreToolUse", GUARD_CMD, True, matcher="Bash")
     set_hook("Stop", TESTS_CMD, tests_hook)
-    s.setdefault("enabledPlugins", {})["ebe@evidence-based-engineering"] = True
-    s.setdefault("extraKnownMarketplaces", {})["evidence-based-engineering"] = {
-        "source": {"source": "github", "repo": "lucianoayres/evidence-based-engineering"}}
+    s.setdefault("enabledPlugins", {})["henshin@henshin-harness"] = True
+    s.setdefault("extraKnownMarketplaces", {})["henshin-harness"] = {
+        "source": {"source": "github", "repo": "lucianoayres/henshin-harness"}}
     return s
 
 

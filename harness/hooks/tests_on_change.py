@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stop hook: if code changed and tests fail, keep the agent working.
 
-Reads EBE_TEST_CMD (and optional EBE_TEST_TIMEOUT, seconds) from .ebe/hooks.env.
+Reads HENSHIN_TEST_CMD (and optional HENSHIN_TEST_TIMEOUT, seconds) from .henshin/hooks.env.
 Ignores docs and harness-only changes. Never blocks twice in a row (stop_hook_active).
 """
 import json
@@ -11,13 +11,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-SKIP_DIRS = (".ebe/", ".claude/", "docs/")
+SKIP_DIRS = (".henshin/", ".claude/", "docs/")
 SKIP_EXT = (".md", ".txt", ".rst")
 
 
 def load_env(root):
     env = {}
-    f = root / ".ebe" / "hooks.env"
+    f = root / ".henshin" / "hooks.env"
     if f.exists():
         for line in f.read_text().splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
@@ -45,14 +45,14 @@ def main():
         return 0
     root = Path(os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or ".")
     env = load_env(root)
-    cmd = env.get("EBE_TEST_CMD", "")
+    cmd = env.get("HENSHIN_TEST_CMD", "")
     if not cmd or not code_changed(root):
         return 0
     try:
         p = subprocess.run(cmd, shell=True, cwd=root, capture_output=True, text=True,
-                           timeout=int(env.get("EBE_TEST_TIMEOUT", "180")))
+                           timeout=int(env.get("HENSHIN_TEST_TIMEOUT", "180")))
     except subprocess.TimeoutExpired:
-        print(f"ebe: tests timed out ({cmd}); not blocking.", file=sys.stderr)
+        print(f"henshin: tests timed out ({cmd}); not blocking.", file=sys.stderr)
         return 0
     if p.returncode != 0:
         tail = "\n".join((p.stdout + p.stderr).strip().splitlines()[-30:])
