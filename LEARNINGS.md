@@ -15,6 +15,13 @@ Entry format:
 
 ---
 
+## 2026-12-11 — The documented install command didn't exist
+- **Trigger:** Rewriting the README with animated demos.
+- **What happened:** The README told users to run `/plugin install ebe --marketplace lucianoayres/evidence-based-engineering`, which isn't valid syntax. It had been written from memory and never run. Installing in a throwaway config directory (`CLAUDE_CONFIG_DIR`) showed the real two steps: `claude plugin marketplace add …`, then `claude plugin install ebe@evidence-based-engineering`. Both succeeded against the public repo.
+- **Root cause:** The docs had no test, so nothing could fail when they were wrong. This is the same staleness the roadmap is meant to prevent, here in our own README.
+- **Change:** README install steps verified by running them. Demos are now generated (`docs/demos/build.py`): the hook messages in them are captured from the real hooks, and `tests/test_demos.py` fails if the committed SVGs are out of date. Docs commands are not covered by tests yet; the M4 conformance runner should execute the README's install commands.
+- **Status:** experiment
+
 ## 2026-12-11 — Running setup for real reversed three design choices from the mockup
 - **Trigger:** The human asked for setup to run in the agent TUI, not as a web mockup. Three headless end-to-end runs of `/ebe:setup` on a sandbox repo followed.
 - **What happened:**
