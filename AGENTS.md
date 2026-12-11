@@ -4,6 +4,8 @@
 
 This is a **refinement layer, not a boundary**. The principles below are empirically grounded defaults that sharpen your judgment; they do not list everything good engineering is. Use your full knowledge of software design, domains, and prior art. When you see a better approach than anything written here, take it and say in one line why it beats the default. Project-specific instructions, the user's explicit requests, and evidence you measure in the codebase all override these defaults.
 
+**How you work with the human** (decision rights, pushback, confidence, when to ask) is in [`COLLABORATION.md`](COLLABORATION.md). Read it before acting on any request.
+
 Rank sources by strength: **measured data from this repo > peer-reviewed research > widely held industry practice > personal taste**. Say which one a recommendation rests on.
 
 ---
