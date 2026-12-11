@@ -35,7 +35,7 @@ You already have Claude Code or Codex installed and signed in, and that is all h
 |---|---|---|
 | Tools | Weekly upstream diff, or a new CLI version on your machine | Triage drafts the adapter change, an updated capability entry and a test; it merges only if live conformance tests pass |
 | Models | A new model release | Evals re-run with each rule removed in turn; rules with no measurable effect in two runs in a row get a removal PR |
-| Projects | `henshin doctor` / `henshin update` | Compares your installed CLI versions with the versions henshin was verified against, runs the conformance tests locally, and refreshes managed files without touching yours |
+| Projects | Session start (shipped: core refresh, recalibration offer, event-driven reflection) and `henshin doctor` | Compares your installed CLI versions with the versions henshin was verified against, runs the conformance tests locally, and refreshes managed files without touching yours |
 
 **Merge policy.** A PR that only adds or updates adapter details can merge on its own once every test passes. A PR that removes a rule, touches a safety hook or changes an eval rubric waits for a maintainer.
 

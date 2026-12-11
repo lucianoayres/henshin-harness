@@ -68,11 +68,24 @@ def capture_tests_gate():
         (root / "refunds.py").write_text(REFUNDS)
         p = run([sys.executable, str(HOOKS / "tests_on_change.py")], root,
                 json.dumps({"cwd": str(root), "stop_hook_active": False}))
+        (root / "refunds.py").write_text("def refund_cents(total, share):\n    return total\n")
+        r = run([sys.executable, str(HOOKS / "tests_on_change.py")], root,
+                json.dumps({"cwd": str(root), "stop_hook_active": True}))
+    global REFLECTION
+    REFLECTION = json.loads(r.stdout)["reason"]
     out = json.loads(p.stdout)
     assert out["decision"] == "block", out
     lines = out["reason"].splitlines()
     keep = [lines[0]] + [l for l in lines if l.startswith(("AssertionError", "FAILED"))] + [lines[-1]]
     return keep
+
+
+REFLECTION = ""
+
+
+def capture_reflection():
+    capture_tests_gate()
+    return REFLECTION
 
 
 def wrap(text, width=84, indent="  "):
@@ -165,24 +178,59 @@ def demo_guard():
     return d
 
 
-def demo_tests_gate():
-    d = Demo("The tests gate: \"done\" means the tests pass (a Stop hook)", rows=20)
+def demo_learns():
+    d = Demo("It learns from your work, automatically: no command, no retro meeting", rows=18)
     reason = capture_tests_gate()
+    reflection = capture_reflection()
     d.type(YOU, "Make refunds round half-cents up, in the customer's favour", user=True)
     d.line(tool("Update", "refunds.py"), 0.8)
-    d.line("  {d}└{/} 1 line changed", 0.3)
     d.line("{m}●{/} Done: refunds now round half-cents up.", 0.7)
     d.line("{y}●{/} {b}Stop hook{/} " + reason[0], 0.9)
-    for l in reason[1:-1]:
-        d.line("    {r}" + l + "{/}", 0.15)
-    for l in wrap(reason[-1], 80, "    "):
-        d.line("{d}" + l + "{/}", 0.1)
-    d.lines(say("The gate is right: int() truncates, so 10,001 ¢ at 50% gives 5,000 ¢. "
-                "The existing test covers this exact case. Switching to Decimal with ROUND_HALF_UP."), 1.2)
-    d.line(tool("Update", "refunds.py"), 1.0)
-    d.line(tool("Bash", "python3 -m unittest -q"), 0.5)
-    d.line("  {d}└{/} Ran 2 tests  {g}OK{/}", 0.8)
-    d.line("{m}●{/} Done: half-cents round up (10,001 ¢ at 50% → 5,001 ¢). {g}2/2 tests pass.{/}", 0.6)
+    d.line("    {r}" + next(l for l in reason if l.startswith("AssertionError")) + "{/}", 0.15)
+    d.lines(say("int() truncates, so 10,001 ¢ at 50% gives 5,000 ¢. Switching to Decimal "
+                "with ROUND_HALF_UP."), 1.1)
+    d.line(tool("Update", "refunds.py"), 0.8)
+    d.line(tool("Bash", "python3 -m unittest -q"), 0.4)
+    d.line("  {d}└{/} Ran 2 tests  {g}OK{/}", 0.7)
+    first = textwrap.wrap(reflection, 76)
+    d.line("{y}●{/} {b}Stop hook{/} " + first[0], 1.0)
+    d.line("    " + first[1] + " {d}…{/}", 0.05)
+    d.line(tool("Update", ".henshin/LEARNINGS.md"), 1.0)
+    d.line(tool("Update", ".henshin/PROJECT.md"), 0.4)
+    d.line("  {d}└{/} {g}+ Domain rule:{/} money is integer cents, rounded half-up; boundary tests", 0.3)
+    d.line("{m}●{/} Done. 2/2 tests pass.", 0.8)
+    d.line("  {c}henshin learned:{/} money is integer cents, rounded half-up. Undo: git revert", 0.3)
+    return d
+
+
+def demo_new_project():
+    d = Demo("New project? Same command: an idea becomes a tested start", rows=17)
+    d.type("{d}~{/} {g}${/} ", "mkdir tempconv && cd tempconv && claude", after=0.7)
+    d.type(YOU, "Start a new project: a CLI that converts temperatures, for my physics students",
+           cps=40, user=True)
+    d.lines(say("This looks like a new project. Set it up with henshin first? You get a minimal "
+                "app with a passing test, CI and a plan."), 0.6)
+    d.line("  {b}1.{/} Set up now {d}(recommended){/}    {b}2.{/} Your task first    "
+           "{b}3.{/} Don't offer again", 0.2)
+    d.type(YOU, "1", user=True)
+    d.line("{m}●{/} Four questions, one dialog", 0.5)
+    d.lines(["  Stack       {c}❯ Python, standard library only (Recommended){/}    Go    Node.js",
+             "  Ambition    {c}❯ Prototype (Recommended){/}    MVP    Production-bound",
+             "  Your role   {c}❯ Founder or non-specialist{/}    Backend    Frontend    Tech lead",
+             "  Autonomy    {c}❯ Balanced (Recommended){/}    Conservative    Autonomous"], 0.7)
+    d.wait(1.5)
+    d.clear()
+    d.line("{m}●{/} Plan {d}(nothing written yet){/}", 0)
+    d.lines(["  {g}+{/} git init · tempconv.py · test_tempconv.py · README.md · .github/workflows/ci.yml",
+             "  {g}+{/} docs/adr/0001-stack.md   why this stack, and when to revisit it",
+             "  {g}+{/} docs/plan.md             5 milestones, each with a checkpoint",
+             "  {g}+{/} .henshin/ + hooks        tests gate on from the first commit",
+             "  {c}❯ Create it (Recommended){/}    Change answers"], 0.35)
+    d.line(tool("Bash", "python3 -m unittest -q"), 1.4)
+    d.line("  {d}└{/} {r}FAILED{/} {d}(test first){/}  →  {g}OK{/}, 6 tests", 0.8)
+    d.line("{m}●{/} Committed on {b}main{/}: chore: start tempconv with henshin", 0.9)
+    d.lines(say("Next milestone, M2: refuse temperatures below absolute zero (-273.15 °C). "
+                "Start it test-first?"), 0.8)
     return d
 
 
@@ -204,26 +252,8 @@ def demo_teammate():
     return d
 
 
-def demo_retro():
-    d = Demo("Reflect and improve: retros become project rules", rows=17)
-    d.type(YOU, "Let's do a quick retro on today", user=True)
-    d.lines(say("What hurt: a rounding bug reached main because money was a float in "
-                "refunds.py and nothing tested the half-cent case."), 1.0)
-    d.lines(say("What worked: the tests gate caught my first fix before I called it done.", 84), 0.4)
-    d.line("  Proposed changes {d}(yours to approve){/}:", 0.6)
-    d.lines(["  {g}+{/} .henshin/PROJECT.md    Domain rule: money is integer cents; round half-up,",
-             "                       in the customer's favour; boundary tests for every change.",
-             "  {g}+{/} .henshin/LEARNINGS.md  Float money caused a refund rounding bug (with evidence)"], 0.3)
-    d.line("  Add both?", 0.4)
-    d.type(YOU, "yes", user=True)
-    d.line(tool("Update", ".henshin/PROJECT.md"), 0.6)
-    d.line(tool("Update", ".henshin/LEARNINGS.md"), 0.3)
-    d.lines(say("Added. Every session in this repo now starts with that rule loaded."), 0.6)
-    return d
-
-
-DEMOS = {"setup": demo_setup, "guard": demo_guard, "tests-gate": demo_tests_gate,
-         "teammate": demo_teammate, "retro": demo_retro}
+DEMOS = {"setup": demo_setup, "new-project": demo_new_project, "learns": demo_learns,
+         "teammate": demo_teammate, "guard": demo_guard}
 
 
 def build():

@@ -14,6 +14,7 @@ This file sets the default loop. Use your judgment about depth, timing, and bett
 
 | Trigger | Depth |
 |---|---|
+| A hook reports an event: the tests gate went red, or the guard blocked a command. Henshin asks once, when that task ends. | **Micro-retro**, written to `LEARNINGS.md`. If a project rule would prevent a repeat, add it to `PROJECT.md` and say so in one line. |
 | A task or milestone completes | **Micro-retro**: 3–5 lines, appended to the report |
 | Rework, a misunderstanding, a failed assumption, a production issue, or a surprise | **Full retro** |
 | The human asks, or the same friction shows up twice | **Full retro** plus a pattern check in `LEARNINGS.md` |

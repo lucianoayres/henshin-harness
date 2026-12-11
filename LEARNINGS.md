@@ -15,6 +15,13 @@ Entry format:
 
 ---
 
+## 2026-12-11 — "Evolving" only happened when someone asked; now events trigger it
+- **Trigger:** The human read the README and came away thinking evolution needed an explicit command. It largely did: reflection relied on the model remembering IMPROVEMENT.md, and the demo showed the user asking for a retro.
+- **What happened:** Hooks now log events (a red tests gate, a blocked force-push) to `.git/henshin/events.jsonl`. When that task ends, the Stop hook asks for one reflection (one-shot); the session hook picks up anything left over. The session hook also refreshes `.henshin/core` when a newer plugin is installed, and offers a recalibration when a new project grows tests. New projects get their own setup path (`detect.py`). A headless end-to-end run in an empty folder produced a tested skeleton, CI, an ADR, a plan and a commit in three interactions. Once settings were written, the tests gate blocked a broken change, and the reflection quoted the real failure.
+- **Root cause:** Behavior we called a guarantee was delegated to instructions. Instructions get skipped now and then; hooks don't.
+- **Change:** `harness/hooks/events.py`, `session_start.py` (replaces `check_setup.py`), `harness/detect.py`, new-project path in SKILL.md, ADR and plan templates, README rewritten around the stale-harness problem. Tests in `tests/test_evolution.py`.
+- **Status:** experiment. The `.claude/` writes are still unverified headless (they need the human's approval prompt), and whether the automatic reflections are useful, rather than noise, needs real use.
+
 ## 2026-12-11 — Renamed to henshin (変身, "transformation")
 - **Trigger:** The human chose a new name: henshin, "the evolving agent harness".
 - **What happened:** Plugin `ebe` → `henshin` (`/henshin:setup`), marketplace and repo → `henshin-harness`, project folder `.ebe/` → `.henshin/`, `EBE_TEST_CMD` → `HENSHIN_TEST_CMD`, setup branch `ebe/setup` → `henshin/setup`. Entries below this one keep the old names as they were written.

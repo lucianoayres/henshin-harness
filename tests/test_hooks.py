@@ -10,7 +10,7 @@ from pathlib import Path
 HOOKS = Path(__file__).resolve().parent.parent / "harness" / "hooks"
 GUARD = HOOKS / "guard_force_push.py"
 TESTS = HOOKS / "tests_on_change.py"
-CHECK = HOOKS / "check_setup.py"
+CHECK = HOOKS / "session_start.py"
 
 
 def git(cwd, *args):
@@ -133,6 +133,8 @@ class CheckSetup(unittest.TestCase):
         repo = make_repo()
         Path(repo, ".henshin").mkdir()
         Path(repo, ".henshin", "PROJECT.md").write_text("# x\n")
+        Path(repo, ".henshin", "core").mkdir()
+        Path(repo, ".henshin", "core", "VERSION").write_text("99.0.0\n")
         self.assertEqual(self.ctx(repo), "")
 
     def test_silent_when_declined_for_this_clone(self):
@@ -141,7 +143,9 @@ class CheckSetup(unittest.TestCase):
         self.assertEqual(self.ctx(repo), "")
 
     def test_silent_outside_git(self):
-        self.assertEqual(self.ctx(tempfile.mkdtemp()), "")
+        d = tempfile.mkdtemp()
+        Path(d, "notes.txt").write_text("x")
+        self.assertEqual(self.ctx(d), "")
 
 
 if __name__ == "__main__":

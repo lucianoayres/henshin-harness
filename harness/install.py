@@ -48,9 +48,9 @@ def install_core(w, version):
         w.write(f".henshin/core/{name}", (PLUGIN / name).read_text())
     for role in sorted((PLUGIN / "harness" / "roles").glob("*.md")):
         w.write(f".henshin/core/roles/{role.name}", role.read_text())
-    for hook in ("guard_force_push.py", "tests_on_change.py"):
+    for hook in ("guard_force_push.py", "tests_on_change.py", "events.py"):
         w.write(f".henshin/core/hooks/{hook}", (PLUGIN / "harness" / "hooks" / hook).read_text(), 0o755)
-    for tpl in ("PROJECT.md", "agent.md"):
+    for tpl in ("PROJECT.md", "agent.md", "adr.md", "plan.md"):
         w.write(f".henshin/core/templates/{tpl}", (TPL / tpl).read_text())
     w.write(".henshin/core/VERSION", version + "\n")
 

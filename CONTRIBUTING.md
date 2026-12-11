@@ -1,0 +1,45 @@
+# Contributing
+
+## Develop
+
+```bash
+python3 -m unittest discover tests && (cd evals && python3 -m unittest test_harness)
+```
+
+```bash
+claude plugin validate .
+```
+
+Try your changes on the sandbox without installing:
+
+```bash
+examples/make-sandbox.sh && cd ~/henshin-sandbox/harbor-bookings && claude --plugin-dir ~/henshin-harness
+```
+
+After changing a hook or a demo script, rebuild the demos (a test fails if they're stale). After changing the logo script, rebuild the logo (it needs the Lato and Noto Sans CJK fonts).
+
+```bash
+python3 docs/demos/build.py
+```
+
+```bash
+python3 docs/assets/build_logo.py
+```
+
+## Repository map
+
+| Path | What it is |
+|---|---|
+| `AGENTS.md`, `COLLABORATION.md`, `IMPROVEMENT.md` | The guidance (installed into projects as `.henshin/core/`) |
+| `skills/setup/` | The `/henshin:setup` process, for existing and new projects |
+| `hooks/hooks.json` | The plugin's SessionStart hook |
+| `harness/hooks/` | The session hook, force-push guard, tests gate and event log |
+| `harness/detect.py`, `install.py`, `verify.py` | The mechanical parts of setup: classify the repo, install files, check the result |
+| `harness/roles/`, `harness/templates/` | Reviewer lenses, plus templates for PROJECT, ADR, plan and reviewers |
+| `evals/` | A/B behavioral evals of the guidance |
+| `docs/` | Docs, the demo generator and the logo |
+| `LEARNINGS.md` | This harness's own learnings (never copied into projects) |
+
+## Changing the guidance
+
+Treat it like code: reproduce the problem with an eval scenario, change the guidance, run every scenario, and record the result in `LEARNINGS.md`. See [IMPROVEMENT.md](IMPROVEMENT.md).

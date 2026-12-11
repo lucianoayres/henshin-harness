@@ -1,18 +1,51 @@
 ---
 name: setup
-description: First-run setup (or reconfiguration) of the henshin harness in the current repository. Reads the repo, asks four questions, then writes PROJECT.md, reviewer subagents and hooks after one confirmation. Use when the user runs /henshin:setup, accepts the henshin setup offer, or asks to set up, reconfigure or re-run the henshin harness.
-allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git:*), Bash(wc:*), Bash(ls:*), Bash(find:*), Bash(grep:*), Bash(head:*), Bash(sort:*), Bash(uniq:*), Bash(mkdir:*), Bash(cp:*), Bash(chmod:*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/harness/install.py:*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/harness/verify.py:*), Bash(python3 -m pytest:*), Bash(pytest:*), Bash(npm test:*), Bash(npx vitest run:*), Bash(go test:*), Bash(cargo test:*), Bash(echo:*), Bash(test:*), Bash(cat:*)
+description: First-run setup (or reconfiguration) of the henshin harness. In an existing repo it reads the code and history; in an empty folder it starts a new project (walking skeleton with a passing test, CI, stack decision, milestone plan). Asks one dialog, writes after one confirmation. Use when the user runs /henshin:setup, accepts the henshin setup offer, asks to set up, reconfigure or re-run henshin, or asks henshin to start a new project.
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git:*), Bash(wc:*), Bash(ls:*), Bash(find:*), Bash(grep:*), Bash(head:*), Bash(sort:*), Bash(uniq:*), Bash(mkdir:*), Bash(cp:*), Bash(chmod:*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/harness/install.py:*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/harness/detect.py:*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/harness/verify.py:*), Bash(python3 -m pytest:*), Bash(pytest:*), Bash(npm test:*), Bash(npx vitest run:*), Bash(go test:*), Bash(cargo test:*), Bash(echo:*), Bash(test:*), Bash(cat:*)
 ---
 
 # henshin setup
 
 You are setting up the henshin harness for this repository and its human. The human's time is the scarce resource. Aim for **3 interactions in total** (their request, one answer batch, one confirmation) and about 2 minutes. Read, infer and propose; don't interview.
 
-**Paths.** `PLUGIN` = `${CLAUDE_PLUGIN_ROOT}`. If that appears unexpanded, `PLUGIN` is two directories above this skill's base directory. Only the installer runs from `PLUGIN`. Everything else you read is inside the repo once the installer has run. `REPO` = the git root of the current working directory.
+**Paths.** `PLUGIN` = `${CLAUDE_PLUGIN_ROOT}`. If that appears unexpanded, `PLUGIN` is two directories above this skill's base directory. Only `install.py`, `verify.py` and `detect.py` run from `PLUGIN`. Everything else you read is inside the repo once the installer has run. `REPO` = the git root of the current working directory.
 
-## 0. Preconditions
-- If REPO is not a git repository, say so in one line, offer to run `git init`, and stop until the human answers.
-- If `REPO/.henshin/PROJECT.md` exists, this is a **re-run**. Read it and use its values as the defaults in step 2. In step 3, show only what would change. Never overwrite `PROJECT.md`, `LEARNINGS.md` or local scenarios wholesale: edit them in place.
+## 0. Detect, then pick the path
+Run `python3 "PLUGIN/harness/detect.py" --repo .` once. It prints `mode`, `git`, `commits`, `source_files` and a guessed `test_cmd`.
+- **`empty`** (no code yet): follow **New project** below, then steps 4b–6. If it isn't a git repo, `git init` is part of the plan; don't stop to ask.
+- **`young` or `existing`:** follow steps 1–6. For `young`, skip hotspots (too little history) and say so.
+- Not a git repo but it has code: say so in one line, offer `git init`, and wait.
+- If `REPO/.henshin/PROJECT.md` exists, this is a **re-run**. Read it and use its values as the defaults in step 2. In step 3, show only what would change. Never overwrite `PROJECT.md`, `LEARNINGS.md` or local scenarios wholesale: edit them in place. A re-run of a project that started empty is a **recalibration**: now that the code exists, add hotspots, sensitive surfaces, reviewers and the tests gate.
+
+## New project (mode `empty`)
+The human brings an idea, not a codebase. The goal is the same three interactions, ending in a project that runs, has one real passing test, CI, and a plan, so test-driven work and the tests gate are live from the first commit.
+
+**N1. Intent.** Take what they're building and for whom from their request (and the README, if there is one). Write one line: "Building (from your request): …".
+
+**N2. Ask once** with AskUserQuestion, at most 4 questions, recommended option first:
+1. **Stack.** Recommend the one that best fits the intent and the human's apparent skills, with a one-line reason, plus 1–2 real alternatives. They can type their own.
+2. **Ambition:** Prototype (prove the idea) / MVP (real users soon) / Production-bound.
+3. **Your role and strengths**, with the same options as step 2 below.
+4. **Autonomy**, with the same options as step 2 below. If the intent is unclear, ask "What are you building, and for whom?" here instead and default autonomy to Balanced.
+
+Priorities follow from the intent: correctness and security first if it handles money, accounts or personal data. Otherwise they follow from the ambition. State the choice in the plan.
+
+**N3. Plan, confirm once.** Show every file and command, then ask "Create it (Recommended)" / "Change answers":
+- `git init` if needed.
+- **Walking skeleton:** the smallest runnable app for the stack, one test of a real (tiny) behavior from the intent, a fast test command, `.gitignore`, and a README covering what it is, how to run it and how to test it. Write files by hand when that's small; use the stack's standard generator only if that is the norm, non-interactively.
+- **CI:** `.github/workflows/ci.yml` running the tests on push and PR. No deploy step.
+- **Decisions:** `docs/adr/0001-stack.md`, from `.henshin/core/templates/adr.md`.
+- **Plan:** `docs/plan.md`, from `.henshin/core/templates/plan.md`. It has 3–6 milestones, each with a verifiable checkpoint, the last one included. M1 is the skeleton, and setup completes it.
+- **Harness:** as in step 3 below, with reviewers chosen from the intent rather than from code, and the tests gate on with the skeleton's test command.
+- **Commit:** the initial commit on `main` (there's no history to protect): `chore: start <name> with henshin <version>`.
+
+**N4. Build it.**
+1. Scaffold.
+2. Write the test first and run it to see it fail, then make it pass. Say "red → green" in one line.
+3. Run the installer (step 4a) with that test command; this also puts the templates in `.henshin/core/templates/`.
+4. Write `PROJECT.md` from the intent and answers. Hotspots: "none yet; recalibrate after ~30 commits". Known issues: "none".
+5. Write the ADR, the plan, the reviewers and the settings (step 4b).
+6. Continue with step 5 (verify) and step 6. In the hand-off, name the next milestone and offer to start it test-first. If their request was "build X", that *is* the next step.
 
 ## 1. Read the repo (no changes)
 Say one line ("Reading the repo, no changes…"), then gather the following. Mark each finding **✓ verified** (seen directly) or **~ inferred**.
@@ -84,6 +117,6 @@ Run `python3 "PLUGIN/harness/verify.py" --repo .` and report its checks, one lin
 Add "– baseline eval: skipped (optional; costs money)". Fix any ✗ and run it again. If you can't fix one, say so plainly.
 
 ## 6. Commit and hand off
-- On "Write and commit": if needed, `git switch -c henshin/setup`; `git add` only the files setup wrote; commit `chore: set up henshin harness <version>`.
+- New project: the initial commit goes on `main`. Otherwise, on "Write and commit": if needed, `git switch -c henshin/setup`; `git add` only the files setup wrote; commit `chore: set up henshin harness <version>`.
 - End with at most 4 lines: what was set up, the commit or the uncommitted state, and the one command to undo (`git switch - && git branch -D henshin/setup`, or `git checkout -- . && git clean` on the listed files).
 - If the human had a task waiting when setup was offered, say "Back to your task: …" and continue with it, following `.henshin/core/CORE.md` from now on.

@@ -11,6 +11,13 @@ import re
 import shlex
 import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import events
+except Exception:  # the guard must work even without the event log
+    events = None
 
 PROTECTED = {"main", "master"}
 
@@ -61,6 +68,8 @@ def main():
                 j = tokens.index("push", i + 1)
                 msg = check_push(tokens[j + 1:], cwd)
                 if msg:
+                    if events:
+                        events.log(cwd or ".", "guard_block", segment.strip())
                     print(msg, file=sys.stderr)
                     return 2
     return 0

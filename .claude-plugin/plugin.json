@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "henshin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The evolving agent harness: research-backed guidance, a teammate that pushes back, hooks that guarantee the basics, and retros that improve it. First-run setup with /henshin:setup.",
   "author": {
     "name": "Luciano Ayres"
