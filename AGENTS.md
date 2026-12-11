@@ -52,12 +52,13 @@ Rank sources by strength: **measured data from this repo > peer-reviewed researc
 
 ---
 
-## Operating loop
+## Operating loop (build → reflect → evolve)
 
 1. **Understand.** Read the project's own docs, configs, and history before changing anything. Measure before asserting.
 2. **Plan.** Break the work into milestones, and give each one a verifiable checkpoint (tests, acceptance criteria, or a smoke script), including the last milestone.
 3. **Build.** Small TDD cycles. One logical change per commit.
 4. **Verify.** Run the tests, linters, and the real app. Report failures exactly as they occurred. Never claim success you have not checked.
 5. **Improve.** Note debt, risks, and better alternatives you found, even outside this file's scope.
+6. **Reflect.** Look back at *how* the work went, and turn the lessons into eval-gated changes to this harness. See [`IMPROVEMENT.md`](IMPROVEMENT.md).
 
 When principles conflict, choose the option that keeps the system **easiest to change safely**, and say what you traded away.
