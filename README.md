@@ -9,19 +9,19 @@
 
 ## Why most agent harnesses stop working
 
-You find a great `AGENTS.md`, a pack of skills, a "miracle" setup on GitHub. It works. Then, quietly, it doesn't:
-- **The tools move on.** Paths change, hooks change, features ship and get removed.
-- **The models move on.** Rules that helped last year's model are noise to this year's, and they crowd out what matters.
+You find a great `AGENTS.md`, a pack of skills, a "miracle" setup on GitHub. It works for a while, then it doesn't:
+- **The tools move on.** Paths change, hooks change, features ship and get removed, and the harness keeps describing last season's tools.
 - **Your project moves on.** The harness never learns from the bugs you fixed, so the same mistakes come back.
+- **It makes the agent obey, not think.** Models already lean toward telling you what you want to hear ([Sharma et al., 2023](https://arxiv.org/abs/2310.13548)), and a pile of rules does nothing about it. You get exactly what you asked for, even when a better solution was one question away.
 
-Nobody tells you. You either babysit your harness or stop trusting it.
+You end up babysitting the harness, or settling for an agent that just follows orders.
 
-## henshin keeps itself current
+## What henshin does differently
 
-*Henshin* (変身) means transformation. Install it once and it evolves in the background, while you work:
+*Henshin* (変身) means transformation. Install it once and it keeps evolving while you work:
+- **It challenges your assumptions.** When there's a better way or a hidden risk, the agent says so before building and backs it with evidence from your repo and from research. It holds its view under pressure, changes it for a better argument, and leaves the decision to you. You get a teammate, not an order-taker.
 - **It learns from your work as it happens.** When a hook catches the agent (red tests, a risky command), the agent reflects for a moment and turns the lesson into a project rule. No commands, no retro meetings.
-- **It's built to keep up with the tools and models.** Each repo refreshes itself when a new henshin version is installed. Live checks against the latest agents are rolling out, so support is verified, not guessed.
-- **Meanwhile, the agent works like a senior teammate.** It follows what software research actually supports, pushes back with evidence, and some basics are guaranteed by hooks.
+- **It keeps up with the tools.** Each repo refreshes itself when a new henshin version is installed. Live checks against the latest agents are rolling out, so support is verified, not guessed.
 
 <p align="center"><img src="docs/demos/learns.svg" alt="Animated demo: the tests gate catches a bad fix, the agent fixes it, then henshin asks for a reflection and the agent adds a project rule, with no command from the user" width="100%"></p>
 
@@ -60,9 +60,9 @@ All of this happens in your normal workflow. You never run a command for it.
 
 Changes that would weaken a safety hook or take a decision away from you always wait for your yes.
 
-## A teammate, not an order-taker
+## It challenges you, then respects your call
 
-It tells you what a shortcut costs, offers options, and leaves *what* and *when* to you.
+Ask for a shortcut and it tells you what the shortcut costs, offers better options, and leaves *what* and *when* to you.
 
 <img src="docs/demos/teammate.svg" alt="Animated demo: asked to skip a failing test, the agent explains the real bug and offers two options" width="100%">
 
