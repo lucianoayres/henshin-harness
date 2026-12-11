@@ -22,12 +22,12 @@ THEMES = {
 STEPS = [  # angle on the loop, title, subtitle, accent
     (-90, "You ask", "a feature, a fix, an idea", "#8c959f"),
     (0, "It challenges", "better way? hidden risk?", GREEN),
-    (90, "It builds", "test-first, hooks on guard", YELLOW),
+    (90, "It builds", "test-first, reviewed, guarded", YELLOW),
     (180, "It learns", "each catch becomes a rule", PINK),
 ]
 GAINS = [
     (GREEN, "Better solutions", "Your shortcuts get questioned before code is written."),
-    (YELLOW, "Code that works", "“Done” means the tests pass. Risky moves are blocked."),
+    (YELLOW, "Code that works", "Tests pass, specialists review, risky moves are blocked."),
     (PINK, "Fewer repeat mistakes", "Every catch becomes a rule the next session starts with."),
     (ORANGE, "No babysitting", "It learns and keeps itself current while you work."),
 ]
