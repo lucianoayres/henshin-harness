@@ -1,0 +1,102 @@
+"""Behavior tests for harness/install.py: the mechanical half of /ebe:setup."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INSTALL = ROOT / "harness" / "install.py"
+
+
+def install(repo, *args):
+    p = subprocess.run([sys.executable, str(INSTALL), "--repo", repo, *args],
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        raise AssertionError(p.stderr)
+    return json.loads(p.stdout)
+
+
+class Install(unittest.TestCase):
+    def setUp(self):
+        self.repo = tempfile.mkdtemp(prefix="ebe-install-")
+        subprocess.run(["git", "init", "-q"], cwd=self.repo, check=True)
+        self.p = lambda *parts: Path(self.repo, *parts)
+
+    def test_installs_managed_core_with_version_and_executable_hooks(self):
+        install(self.repo, "--test-cmd", "pytest -q")
+        self.assertEqual(self.p(".ebe/core/CORE.md").read_text(), (ROOT / "AGENTS.md").read_text())
+        for f in ["COLLABORATION.md", "IMPROVEMENT.md", "roles/security.md", "roles/testing.md",
+                  "templates/PROJECT.md", "templates/agent.md"]:
+            self.assertTrue(self.p(".ebe/core", f).exists(), f)
+        version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
+        self.assertEqual(self.p(".ebe/core/VERSION").read_text().strip(), version)
+        self.assertTrue(os.access(self.p(".ebe/core/hooks/guard_force_push.py"), os.X_OK))
+        self.assertIn('EBE_TEST_CMD="pytest -q"', self.p(".ebe/hooks.env").read_text())
+
+    def test_project_files_come_from_templates_not_the_harness_history(self):
+        install(self.repo)
+        self.assertEqual(self.p(".ebe/LEARNINGS.md").read_text(),
+                         (ROOT / "harness/templates/LEARNINGS.md").read_text())
+        self.assertEqual(json.loads(self.p(".ebe/evals/scenarios.local.json").read_text()), [])
+
+    def test_rerun_never_overwrites_project_files(self):
+        install(self.repo)
+        self.p(".ebe/LEARNINGS.md").write_text("ours\n")
+        install(self.repo)
+        self.assertEqual(self.p(".ebe/LEARNINGS.md").read_text(), "ours\n")
+
+    def test_claude_md_is_preserved_and_imports_added_once(self):
+        self.p("CLAUDE.md").write_text("# Team notes\n- keep me\n")
+        install(self.repo)
+        install(self.repo)
+        text = self.p("CLAUDE.md").read_text()
+        self.assertTrue(text.startswith("# Team notes\n- keep me\n"))
+        self.assertEqual(text.count("# Harness (managed by ebe)"), 1)
+        for imp in ["@AGENTS.md", "@.ebe/core/CORE.md", "@.ebe/PROJECT.md"]:
+            self.assertIn(imp, text)
+
+    def test_agents_md_block_is_replaced_not_duplicated(self):
+        self.p("AGENTS.md").write_text("# Ours\nkeep\n")
+        install(self.repo)
+        install(self.repo)
+        text = self.p("AGENTS.md").read_text()
+        self.assertTrue(text.startswith("# Ours\nkeep\n"))
+        self.assertEqual(text.count("ebe:begin"), 1)
+
+    def test_settings_are_computed_not_written(self):
+        out = install(self.repo, "--ask", "Bash(git push:*)")
+        self.assertFalse(self.p(".claude/settings.json").exists())  # .claude/ writes need the human's own approval
+        self.assertEqual(out["settings_path"], ".claude/settings.json")
+        self.assertIn("Bash(git push:*)", out["settings"]["permissions"]["ask"])
+
+    def test_settings_merge_keeps_existing_keys_and_is_idempotent(self):
+        self.p(".claude").mkdir()
+        self.p(".claude/settings.json").write_text(json.dumps(
+            {"model": "x", "permissions": {"ask": ["Bash(make deploy:*)"]},
+             "hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command",
+                       "command": 'python3 "$CLAUDE_PROJECT_DIR/.ebe/core/hooks/guard_force_push.py"'}]}]}}))
+        s = install(self.repo, "--ask", "Bash(git push:*)", "--ask", "Bash(rm -rf:*)")["settings"]
+        self.assertEqual(s["model"], "x")
+        self.assertEqual(s["permissions"]["ask"], ["Bash(make deploy:*)", "Bash(git push:*)", "Bash(rm -rf:*)"])
+        self.assertEqual(len(s["hooks"]["PreToolUse"]), 1)
+        self.assertEqual(len(s["hooks"]["Stop"]), 1)
+        self.assertTrue(s["enabledPlugins"]["ebe@evidence-based-engineering"])
+        self.assertIn("evidence-based-engineering", s["extraKnownMarketplaces"])
+
+    def test_tests_hook_can_be_turned_off(self):
+        s = install(self.repo, "--no-tests-hook")["settings"]
+        self.assertNotIn("Stop", s["hooks"])
+        self.assertEqual(len(s["hooks"]["PreToolUse"]), 1)
+
+    def test_reports_what_it_created_and_changed(self):
+        self.p("CLAUDE.md").write_text("x\n")
+        out = install(self.repo)
+        self.assertIn("CLAUDE.md", out["changed"])
+        self.assertIn(".ebe/core/CORE.md", out["created"])
+
+
+if __name__ == "__main__":
+    unittest.main()
