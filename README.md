@@ -15,8 +15,8 @@ On day one, they read the codebase before touching it. When you asked for a quic
 
 *Henshin* (変身) means transformation, and that's what it does to your coding agent:
 - **It challenges your assumptions.** When there's a better way or a hidden risk, it says so before building, backs it with evidence, and leaves the decision to you.
-- **It learns as you work.** When a hook catches the agent (red tests, a risky command), the agent reflects for a moment and turns the lesson into a project rule. No commands, no retro meetings.
-- **It grows with your project.** It starts from your code, or from an empty folder. It offers to recalibrate as the project matures, and every repo refreshes itself when a new henshin version is installed.
+- **It learns as you work.** When a hook catches a mistake, the agent turns the lesson into a project rule. No commands needed.
+- **It grows with your project.** New or existing code, and it refreshes itself when henshin updates.
 
 A list of rules is frozen on the day it's written. henshin is built to change, so you can focus on what matters.
 
