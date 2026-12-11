@@ -11,7 +11,7 @@
 
 Think of the best engineer you've worked with.
 
-On day one, they read the codebase before touching it. When you asked for a quick fix, they told you what it would cost and offered something better, then respected your call. When something broke, they didn't just patch it; they made sure it couldn't happen again. And a year in, they were sharper than the day they joined.
+They questioned your shortcuts, fixed problems for good, and got sharper every month.
 
 *Henshin* (変身) means transformation, and that's what it does to your coding agent:
 - **It challenges your assumptions.** When there's a better way or a hidden risk, it says so before building, backs it with evidence, and leaves the decision to you.
