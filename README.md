@@ -14,7 +14,7 @@ Think of the best engineer you've worked with.
 On day one, they read the codebase before touching it. When you asked for a quick fix, they told you what it would cost and offered something better, then respected your call. When something broke, they didn't just patch it; they made sure it couldn't happen again. And a year in, they were sharper than the day they joined.
 
 *Henshin* (変身) means transformation, and that's what it does to your coding agent:
-- **It challenges your assumptions.** When there's a better way or a hidden risk, the agent says so before building and backs it with evidence from your repo and from research. It holds its view under pressure, changes it for a better argument, and leaves the decision to you.
+- **It challenges your assumptions.** When there's a better way or a hidden risk, it says so before building, backs it with evidence, and leaves the decision to you.
 - **It learns as you work.** When a hook catches the agent (red tests, a risky command), the agent reflects for a moment and turns the lesson into a project rule. No commands, no retro meetings.
 - **It grows with your project.** It starts from your code, or from an empty folder. It offers to recalibrate as the project matures, and every repo refreshes itself when a new henshin version is installed.
 
