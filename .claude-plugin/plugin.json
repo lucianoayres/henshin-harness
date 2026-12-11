@@ -1,0 +1,11 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "ebe",
+  "version": "0.1.0",
+  "description": "Evidence-based engineering harness: research-backed agent guidance, teammate-style collaboration, eval-gated self-improvement, and a first-run setup that tailors reviewers and hooks to your project.",
+  "author": { "name": "Luciano Ayres" },
+  "homepage": "https://github.com/lucianoayres/evidence-based-engineering",
+  "repository": "https://github.com/lucianoayres/evidence-based-engineering",
+  "license": "MIT",
+  "keywords": ["agents", "tdd", "code-review", "retrospectives", "evals"]
+}

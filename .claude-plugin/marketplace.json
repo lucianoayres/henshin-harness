@@ -1,0 +1,14 @@
+{
+  "name": "evidence-based-engineering",
+  "description": "Evidence-based engineering harness for AI coding agents.",
+  "owner": {
+    "name": "Luciano Ayres"
+  },
+  "plugins": [
+    {
+      "name": "ebe",
+      "source": "./",
+      "description": "Evidence-based engineering harness with first-run setup (/ebe:setup)."
+    }
+  ]
+}
