@@ -7,21 +7,18 @@
 
 <p align="center"><strong>The evolving agent harness.</strong><br>Adapt. Learn. Transform.</p>
 
-## Why most agent harnesses stop working
+## The teammate you wish you'd always had
 
-You find a great `AGENTS.md`, a pack of skills, a "miracle" setup on GitHub. It works for a while, then it doesn't:
-- **The tools move on.** Paths change, hooks change, features ship and get removed, and the harness keeps describing last season's tools.
-- **Your project moves on.** The harness never learns from the bugs you fixed, so the same mistakes come back.
-- **It makes the agent obey, not think.** Models already lean toward telling you what you want to hear ([Sharma et al., 2023](https://arxiv.org/abs/2310.13548)), and a pile of rules does nothing about it. You get exactly what you asked for, even when a better solution was one question away.
+Think of the best engineer you've worked with.
 
-You end up babysitting the harness, or settling for an agent that just follows orders.
+On day one, they read the codebase before touching it. When you asked for a quick fix, they told you what it would cost and offered something better, then respected your call. When something broke, they didn't just patch it; they made sure it couldn't happen again. And a year in, they were sharper than the day they joined.
 
-## What henshin does differently
+*Henshin* (変身) means transformation, and that's what it does to your coding agent:
+- **It challenges your assumptions.** When there's a better way or a hidden risk, the agent says so before building and backs it with evidence from your repo and from research. It holds its view under pressure, changes it for a better argument, and leaves the decision to you.
+- **It learns as you work.** When a hook catches the agent (red tests, a risky command), the agent reflects for a moment and turns the lesson into a project rule. No commands, no retro meetings.
+- **It grows with your project.** It starts from your code, or from an empty folder. It recalibrates as the project matures, and every repo refreshes itself when a new henshin version is installed.
 
-*Henshin* (変身) means transformation. Install it once and it keeps evolving while you work:
-- **It challenges your assumptions.** When there's a better way or a hidden risk, the agent says so before building and backs it with evidence from your repo and from research. It holds its view under pressure, changes it for a better argument, and leaves the decision to you. You get a teammate, not an order-taker.
-- **It learns from your work as it happens.** When a hook catches the agent (red tests, a risky command), the agent reflects for a moment and turns the lesson into a project rule. No commands, no retro meetings.
-- **It keeps every repo current.** When a new henshin version is installed, each repo refreshes its harness files at its next session, and your own files are never touched.
+A list of rules is frozen on the day it's written. henshin is built to change, so you can focus on what matters.
 
 <p align="center"><img src="docs/demos/learns.svg" alt="Animated demo: the tests gate catches a bad fix, the agent fixes it, then henshin asks for a reflection and the agent adds a project rule, with no command from the user" width="100%"></p>
 
