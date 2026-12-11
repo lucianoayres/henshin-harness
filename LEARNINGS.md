@@ -15,12 +15,26 @@ Entry format:
 
 ---
 
+## 2026-12-11 — Session retro: the evidence gate is weaker than the claims built on it
+- **Trigger:** Retro requested after building AGENTS.md, COLLABORATION.md, IMPROVEMENT.md, and evals in one session.
+- **What happened:**
+  - The status "confirmed" below rests on n=3 for a single scenario. A later small-model run scored that same scenario at 50% with the guidance.
+  - The full run ($3.77) hit a 100% ceiling that a 1-rep pilot (about $0.60) would have shown.
+  - Guidance files changed while the full run was in flight, and results don't record which version was tested.
+  - The judge model follows the model under test (`--model`), so the small-model run was graded by the small model.
+  - Claude Code does not load this repo's `AGENTS.md` (tested: "NOT LOADED"), so the harness doesn't govern its own development.
+  - Citations were written from memory and never verified.
+  - The public repo has no license.
+- **Root cause:** We built the self-evolution loop before defining what counts as evidence (minimum reps, a noise threshold, provenance), and before separating template files from per-project instance files.
+- **Change:** None to guidance yet. The fixes are proposed in priority order: harden the eval gate, decide the template/instance and distribution model (ADR), add a CLAUDE.md shim, verify references, and add a license.
+- **Status:** experiment
+
 ## 2026-12-11 — Retro guidance made incident replies too long
 - **Trigger:** New eval scenario `retro-after-incident` (an incident is reported after the task is closed).
 - **What happened:** With the guidance, the agent's analysis was deeper (it caught a likely double-count, not just a gap), but replies averaged about 310 words against about 75 for the baseline. It failed the "brief, no homework" criterion 3/3 times (treatment 67% vs baseline 100%).
 - **Root cause:** `IMPROVEMENT.md` mapped incidents to a "full retro" without saying where the depth should go, so it all landed in the chat.
 - **Change:** `IMPROVEMENT.md` now says "Depth belongs in the log, not the chat": about 5 lines to the human, full analysis in `LEARNINGS.md`. Treatment went to 100% (3/3) at about 160 words.
-- **Status:** confirmed (eval-gated)
+- **Status:** experiment. Downgraded from "confirmed": n=3 is below any reasonable noise threshold, and a later small-model run scored this scenario at 50% with the guidance. Re-test once the eval gate defines minimum reps.
 
 ## 2026-12-11 — The first eval suite hits a ceiling on the strongest model
 - **Trigger:** First full A/B run (8 scenarios × 2 conditions × 3 reps).
