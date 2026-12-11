@@ -15,6 +15,21 @@ Entry format:
 
 ---
 
+## 2026-12-11 — Running setup for real reversed three design choices from the mockup
+- **Trigger:** The human asked for setup to run in the agent TUI, not as a web mockup. Three headless end-to-end runs of `/ebe:setup` on a sandbox repo followed.
+- **What happened:**
+  - The agent's reads of the plugin folder were blocked (it sits outside the project).
+  - The installer, a pre-approved script, wrote `.claude/settings.json` and so bypassed Claude Code's protection of `.claude/`, where hooks that run commands live.
+  - The PROJECT.md template's comment contained `{{…}}`, so the "filled in" check failed on a correctly filled file.
+  - Judgment worked well: repo-specific reviewer checks, a test command that skips the known failure, and an ownership bug found unprompted.
+- **Root cause:** The mockup mixed mechanical steps (copying, merging) with judgment steps, and assumed the agent could write anywhere once the human confirmed.
+- **Change:**
+  - Mechanical steps moved to tested scripts (`harness/install.py`, `harness/verify.py`).
+  - The installer now *computes* settings, and the agent writes `.claude/` files so the human approves them in the native prompt.
+  - Fixed the template comment.
+  - Headless multi-turn tests lose skill permissions between turns; in the TUI, AskUserQuestion keeps setup in one turn.
+- **Status:** experiment. Needs the human's review in the TUI.
+
 ## 2026-12-11 — Session retro: the evidence gate is weaker than the claims built on it
 - **Trigger:** Retro requested after building AGENTS.md, COLLABORATION.md, IMPROVEMENT.md, and evals in one session.
 - **What happened:**
