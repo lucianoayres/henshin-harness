@@ -7,7 +7,7 @@
 
 <p align="center"><strong>The evolving agent harness.</strong><br>Adapt. Learn. Transform.</p>
 
-## Agent harnesses go stale
+## Why most agent harnesses stop working
 
 You find a great `AGENTS.md`, a pack of skills, a "miracle" setup on GitHub. It works. Then, quietly, it doesn't:
 - **The tools move on.** Paths change, hooks change, features ship and get removed.
