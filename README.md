@@ -51,27 +51,26 @@ Open `claude` in any project and ask for anything. henshin offers to set itself 
 
 ## Prefer Docker?
 
-Run Claude Code with Henshin already installed, using [Claude Code Docker](https://github.com/lucianoayres/claude-code-docker). You need Docker and Git on your Linux machine; Python, Node.js, and the other development tools run inside the container.
+Use the ready-to-run Henshin image on **Linux x86_64**. It includes Claude Code, Henshin, Python, Node.js, and the development tools. You only need Docker—no cloning or building.
 
-Clone both repositories side by side, then build and launch:
-
-```bash
-git clone https://github.com/lucianoayres/claude-code-docker.git
-git clone https://github.com/lucianoayres/henshin-harness.git
-cd henshin-harness
-./scripts/docker-build.sh
-./scripts/docker-run.sh /absolute/path/to/your-project
-```
-
-Replace the path with your project directory. Sign in to Claude Code, then run `/henshin:setup` and follow the setup prompts. If the browser cannot open, use the login URL and paste the returned code into the terminal.
-
-Your project is mounted at `/workspace`, so edits appear on your machine. Exit Claude and run the same command again to keep using the container with its saved login. For another project, choose a separate name:
+From your project directory:
 
 ```bash
-HENSHIN_DOCKER_CONTAINER=henshin-myapp ./scripts/docker-run.sh /path/to/myapp
+docker run -it --init --name henshin \
+  -e LOCAL_UID="$(id -u)" -e LOCAL_GID="$(id -g)" \
+  --mount "type=bind,source=$PWD,target=/workspace" \
+  ghcr.io/lucianoayres/henshin-harness:latest
 ```
 
-The image contains the plugin, not Henshin's development history. Your project's `.henshin/LEARNINGS.md` starts empty and is preserved on reruns. [Validation and image updates →](docs/docker.md)
+Sign in to Claude Code, then run `/henshin:setup`. If the browser cannot open, use the displayed login URL and paste the returned code into the terminal.
+
+Edits appear in your project on your machine. Exit Claude and resume the same container with:
+
+```bash
+docker start -ai henshin
+```
+
+For another project, use a different `--name`. Login and settings stay in each container until it is deleted. Your project's `.henshin/LEARNINGS.md` starts empty and is preserved on setup reruns. [Versions, updates, and building from source →](docs/docker.md)
 
 ## What it builds for your project
 

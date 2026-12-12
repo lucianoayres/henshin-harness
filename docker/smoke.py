@@ -14,6 +14,7 @@ def run(*args, payload=None, code=0):
 
 
 assert os.getuid() == int(os.environ["EXPECT_UID"]) != 0
+assert os.getgid() == int(os.environ["EXPECT_GID"])
 project = Path("/workspace")
 assert not list(project.iterdir()), "The image must not populate a user's project."
 plugins = json.loads(run("claude", "plugin", "list", "--json"))

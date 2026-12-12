@@ -1,11 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-base_source=${CLAUDE_DOCKER_SOURCE:-"$root/../claude-code-docker"}
-if [[ ! -f "$base_source/scripts/run.sh" ]]; then
-  echo "Clone lucianoayres/claude-code-docker beside henshin-harness, or set CLAUDE_DOCKER_SOURCE to its path." >&2
-  exit 1
+project=$(realpath -- "${1:-$PWD}")
+[[ -d "$project" ]] || { echo "Project directory does not exist: $project" >&2; exit 1; }
+image=${HENSHIN_DOCKER_IMAGE:-ghcr.io/lucianoayres/henshin-harness:latest}
+name=${HENSHIN_DOCKER_CONTAINER:-henshin-claude}
+if docker container inspect "$name" >/dev/null 2>&1; then
+  mounted=$(docker inspect --format '{{range .Mounts}}{{if eq .Destination "/workspace"}}{{.Source}}{{end}}{{end}}' "$name")
+  [[ "$mounted" == "$project" ]] || { echo "Container $name mounts $mounted; choose another HENSHIN_DOCKER_CONTAINER." >&2; exit 1; }
+  if [[ $(docker inspect --format '{{.State.Running}}' "$name") == true ]]; then
+    echo "Container $name is already running. Reconnect with: docker attach $name" >&2
+    exit 1
+  fi
+  exec docker start -ai "$name"
 fi
-export CLAUDE_DOCKER_IMAGE=${HENSHIN_DOCKER_IMAGE:-henshin-claude:local}
-export CLAUDE_DOCKER_CONTAINER=${HENSHIN_DOCKER_CONTAINER:-henshin-claude}
-exec "$base_source/scripts/run.sh" "${1:-$PWD}"
+exec docker run -it --init --name "$name" \
+  --env LOCAL_UID="$(id -u)" --env LOCAL_GID="$(id -g)" \
+  --mount "type=bind,source=$project,target=/workspace" "$image"

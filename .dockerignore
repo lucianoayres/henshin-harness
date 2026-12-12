@@ -14,5 +14,6 @@
 !README.md
 !docker/
 !docker/Dockerfile
+!docker/entrypoint.sh
 **/__pycache__
 **/*.pyc

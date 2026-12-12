@@ -1,0 +1,76 @@
+name: Publish Docker image
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      IMAGE: ghcr.io/lucianoayres/henshin-harness
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check out the Claude Code Docker base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: lucianoayres/claude-code-docker
+          ref: 07b5fa05faa8b1aed1a60d2ffc9235bf425bcd7a
+          path: .docker-base
+          persist-credentials: false
+      - name: Run unit tests
+        run: |
+          python3 -m unittest discover tests
+          (cd evals && python3 -m unittest test_harness)
+      - name: Check the release version
+        run: |
+          version=$(jq -r .version .claude-plugin/plugin.json)
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo 'The release tag must match .claude-plugin/plugin.json.' >&2
+            exit 1
+          fi
+      - name: Build the base image
+        run: |
+          docker build --build-arg USER_UID=1000 --build-arg USER_GID=1000 \
+            -f .docker-base/Dockerfile.claude -t claude-code-docker:local .docker-base
+      - name: Build Henshin
+        run: |
+          docker build -f docker/Dockerfile \
+            --label org.opencontainers.image.source=https://github.com/lucianoayres/henshin-harness \
+            --label org.opencontainers.image.licenses=MIT \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label org.opencontainers.image.version="$(jq -r .version .claude-plugin/plugin.json)" \
+            -t "$IMAGE:build-$GITHUB_SHA" .
+      - name: Test the finished image
+        env:
+          HENSHIN_DOCKER_IMAGE: ${{ env.IMAGE }}:build-${{ github.sha }}
+        run: ./scripts/docker-test.sh
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish tested image
+        run: |
+          tags=("latest" "sha-${GITHUB_SHA:0:12}")
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tags+=("${GITHUB_REF_NAME#v}")
+          fi
+          for tag in "${tags[@]}"; do
+            docker tag "$IMAGE:build-$GITHUB_SHA" "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+            echo "Published $IMAGE:$tag" >> "$GITHUB_STEP_SUMMARY"
+          done
