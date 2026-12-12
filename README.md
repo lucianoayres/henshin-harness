@@ -126,7 +126,6 @@ Ask for a shortcut and it tells you what it costs, offers better options, and le
 
 - [How it works](docs/how-it-works.md): the layers, what setup adds, the hooks, the event loop
 - [AGENTS.md](AGENTS.md): the principles and the research behind them
-- [Development learnings](docs/development-learnings.md): what we learned building henshin, including what didn't work
 - [LEARNINGS.md](LEARNINGS.md): the clean starter and where your project's lessons belong
 - [Contributing](CONTRIBUTING.md)
 

@@ -22,7 +22,6 @@ assert plugin["enabled"], plugin
 installed = Path(plugin["installPath"])
 run("claude", "plugin", "validate", str(installed))
 assert (installed / "skills/setup/SKILL.md").is_file()
-assert not (installed / "docs/development-learnings.md").exists()
 assert not (installed / "LEARNINGS.md").exists()
 assert not (installed / ".git").exists()
 hooks = installed / "harness/hooks"

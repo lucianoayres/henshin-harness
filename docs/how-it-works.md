@@ -132,4 +132,4 @@ Every proposed change to the guidance is treated like a code change with a test:
 3. **No regressions.** Re-run all scenarios against a no-guidance baseline.
 4. **Record.** Log the evidence in `LEARNINGS.md`, including how strong it is.
 
-The harness's [development learnings](development-learnings.md) are public, failures included, and stay separate from your project's empty `.henshin/LEARNINGS.md`. One early lesson: today's models already pass many collaboration scenarios without any guidance. Rules that no longer make a measurable difference get pruned, so the guidance stays short.
+Your project's `.henshin/LEARNINGS.md` starts empty and records only your team's lessons. Rules that no longer make a measurable difference get pruned, so the guidance stays short.

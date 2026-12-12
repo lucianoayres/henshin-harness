@@ -46,9 +46,8 @@ python3 docs/assets/build_logo.py && python3 docs/assets/build_diagram.py
 | `evals/` | A/B behavioral evals of the guidance |
 | `docs/` | Docs, the demo generator and the logo |
 | `LEARNINGS.md` | Clean starter explaining where project learnings belong |
-| `docs/development-learnings.md` | This harness's development history (never copied into projects) |
 | `docker/`, `scripts/docker-*.sh` | Claude Code Docker image, launch helpers, and integration smoke test |
 
 ## Changing the guidance
 
-Treat it like code: reproduce the problem with an eval scenario, change the guidance, run every scenario, and record the result in [docs/development-learnings.md](docs/development-learnings.md). This is the maintainers' log; keep the starter and project template free of Henshin's development history. See [IMPROVEMENT.md](IMPROVEMENT.md).
+Treat it like code: reproduce the problem with an eval scenario, change the guidance, run every scenario, and record the evidence in the commit or PR description. Keep the starter and project template empty for users' own lessons. See [IMPROVEMENT.md](IMPROVEMENT.md).
