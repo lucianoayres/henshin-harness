@@ -2,6 +2,8 @@
 
 An append-only log of this team's learnings. The process is defined in `.henshin/core/IMPROVEMENT.md`. Newest entries go first.
 
+Start empty. Record only lessons from this project; Henshin's development history belongs to its own repository.
+
 Entry format:
 
 ```

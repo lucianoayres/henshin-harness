@@ -49,6 +49,30 @@ Open `claude` in any project and ask for anything. henshin offers to set itself 
 <img src="docs/demos/new-project.svg" alt="Animated demo: in an empty folder, setup asks four questions and creates a tested skeleton, CI and a plan" width="100%">
 </details>
 
+## Prefer Docker?
+
+Run Claude Code with Henshin already installed, using [Claude Code Docker](https://github.com/lucianoayres/claude-code-docker). You need Docker and Git on your Linux machine; Python, Node.js, and the other development tools run inside the container.
+
+Clone both repositories side by side, then build and launch:
+
+```bash
+git clone https://github.com/lucianoayres/claude-code-docker.git
+git clone https://github.com/lucianoayres/henshin-harness.git
+cd henshin-harness
+./scripts/docker-build.sh
+./scripts/docker-run.sh /absolute/path/to/your-project
+```
+
+Replace the path with your project directory. Sign in to Claude Code, then run `/henshin:setup` and follow the setup prompts. If the browser cannot open, use the login URL and paste the returned code into the terminal.
+
+Your project is mounted at `/workspace`, so edits appear on your machine. Exit Claude and run the same command again to keep using the container with its saved login. For another project, choose a separate name:
+
+```bash
+HENSHIN_DOCKER_CONTAINER=henshin-myapp ./scripts/docker-run.sh /path/to/myapp
+```
+
+The image contains the plugin, not Henshin's development history. Your project's `.henshin/LEARNINGS.md` starts empty and is preserved on reruns. [Validation and image updates →](docs/docker.md)
+
 ## What it builds for your project
 
 - **Specialist reviewers.** Security, UX, architecture or testing agents, created only when your project needs them, with checks written for *your* code. They review in a fresh context, so they don't share the author's blind spots.
@@ -102,7 +126,8 @@ Ask for a shortcut and it tells you what it costs, offers better options, and le
 
 - [How it works](docs/how-it-works.md): the layers, what setup adds, the hooks, the event loop
 - [AGENTS.md](AGENTS.md): the principles and the research behind them
-- [LEARNINGS.md](LEARNINGS.md): what we learned building henshin, including what didn't work
+- [Development learnings](docs/development-learnings.md): what we learned building henshin, including what didn't work
+- [LEARNINGS.md](LEARNINGS.md): the clean starter and where your project's lessons belong
 - [Contributing](CONTRIBUTING.md)
 
 MIT licensed.

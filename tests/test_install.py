@@ -48,6 +48,14 @@ class Install(unittest.TestCase):
         install(self.repo)
         self.assertEqual(self.p(".henshin/LEARNINGS.md").read_text(), "ours\n")
 
+    def test_existing_root_learnings_stay_separate_from_henshin_log(self):
+        self.p("LEARNINGS.md").write_text("Our existing project history\n")
+        install(self.repo)
+        self.assertEqual(self.p("LEARNINGS.md").read_text(), "Our existing project history\n")
+        log = self.p(".henshin/LEARNINGS.md").read_text()
+        self.assertNotIn("Our existing project history", log)
+        self.assertNotRegex(log, r"(?m)^## \d{4}-\d{2}-\d{2}")
+
     def test_claude_md_is_preserved_and_imports_added_once(self):
         self.p("CLAUDE.md").write_text("# Team notes\n- keep me\n")
         install(self.repo)
